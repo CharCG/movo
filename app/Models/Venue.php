@@ -25,7 +25,6 @@ class Venue extends Model
         'city',
         'address',
         'description',
-        'rules',
         'open_time',
         'close_time',
         'cover_image',

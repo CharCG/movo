@@ -21,9 +21,7 @@ use App\Http\Controllers\Vendor\VenueController as VendorVenueController;
 use App\Http\Controllers\Webhook\PaymentWebhookController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [CustomerCatalogController::class, 'home'])->name('home');
 
 Route::post('/locale/{locale}', LocaleController::class)
     ->whereIn('locale', ['id', 'en'])

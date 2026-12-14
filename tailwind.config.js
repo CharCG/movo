@@ -12,8 +12,8 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                display: ['Outfit', ...defaultTheme.fontFamily.sans],
-                sans: ['"Plus Jakarta Sans"', 'Figtree', ...defaultTheme.fontFamily.sans],
+                display: ['"Outfit"', ...defaultTheme.fontFamily.sans],
+                sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],
             },
             backgroundColor: {
                 brand: 'rgb(var(--bg-brand) / <alpha-value>)',
@@ -21,6 +21,9 @@ export default {
                 'brand-pressed': 'rgb(var(--bg-brand-pressed) / <alpha-value>)',
                 'brand-subtle': 'rgb(var(--bg-brand-subtle) / <alpha-value>)',
                 canvas: 'rgb(var(--bg-canvas) / <alpha-value>)',
+                danger: 'rgb(var(--bg-danger) / <alpha-value>)',
+                'danger-hover': 'rgb(var(--bg-danger-hover) / <alpha-value>)',
+                'danger-pressed': 'rgb(var(--bg-danger-pressed) / <alpha-value>)',
                 'danger-subtle': 'rgb(var(--bg-danger-subtle) / <alpha-value>)',
                 disabled: 'rgb(var(--bg-disabled) / <alpha-value>)',
                 muted: 'rgb(var(--bg-muted) / <alpha-value>)',
@@ -75,10 +78,7 @@ export default {
             },
             boxShadow: {
                 overlay: '0 12px 32px -8px rgb(var(--color-ink-900) / 0.14)',
-                'focus-ring': '0 0 0 3px rgb(var(--border-focus) / 0.25)',
-            },
-            backgroundImage: {
-                'brand-panel': 'linear-gradient(135deg, rgb(var(--color-blue-700)) 0%, rgb(var(--color-blue-900)) 100%)',
+                'focus-ring': '0 0 0 3px rgb(var(--ring-focus))',
             },
         },
     },

@@ -2,7 +2,7 @@
 
 return [
     'home' => 'Home',
-    'venues' => 'Venues',
+    'venues' => 'Discover',
     'bookings' => 'My Bookings',
     'dashboard' => 'Dashboard',
     'payout_settings' => 'Payout Settings',

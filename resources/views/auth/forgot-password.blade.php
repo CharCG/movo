@@ -1,25 +1,36 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
-    </div>
-
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
-
-    <form method="POST" action="{{ route('password.email') }}">
-        @csrf
-
-        <!-- Email Address -->
+<x-guest-layout title="Forgot Password — Movo">
+    <div class="flex flex-col gap-6">
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <h1 class="font-display text-heading-1 text-primary">{{ __('Forgot your password?') }}</h1>
+            <p class="text-body-s text-secondary mt-1.5">
+                {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+            </p>
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
+        @if (session('status'))
+            <x-ui.alert tone="success">{{ session('status') }}</x-ui.alert>
+        @endif
+
+        <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-5">
+            @csrf
+
+            <x-ui.input
+                id="email"
+                name="email"
+                type="email"
+                :label="__('Email')"
+                placeholder="name@email.com"
+                required
+                autofocus
+            />
+
+            <x-ui.button type="submit" class="w-full">
                 {{ __('Email Password Reset Link') }}
-            </x-primary-button>
-        </div>
-    </form>
+            </x-ui.button>
+        </form>
+
+        <p class="text-body-s text-secondary text-center">
+            <x-ui.text-link :href="route('login')">{{ __('Back to log in') }}</x-ui.text-link>
+        </p>
+    </div>
 </x-guest-layout>

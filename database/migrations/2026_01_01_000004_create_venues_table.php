@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('city', 100);
             $table->text('address');
             $table->text('description')->nullable();
-            $table->text('rules')->nullable();
             $table->time('open_time');
             $table->time('close_time');
             $table->string('cover_image')->nullable();

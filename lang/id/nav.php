@@ -2,7 +2,7 @@
 
 return [
     'home' => 'Beranda',
-    'venues' => 'Venue',
+    'venues' => 'Jelajahi',
     'bookings' => 'Pesanan Saya',
     'dashboard' => 'Dasbor',
     'payout_settings' => 'Rekening Pencairan',
