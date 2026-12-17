@@ -8,16 +8,16 @@
 
 @php
     $variants = [
-        'ghost' => 'bg-transparent text-secondary hover:text-primary hover:bg-subtle',
-        'secondary' => 'bg-canvas text-primary border border-input hover:border-hover hover:bg-subtle',
-        'danger' => 'bg-transparent text-danger hover:bg-danger-subtle',
+        'ghost' => 'bg-transparent text-muted border border-transparent hover:text-ink hover:bg-surface',
+        'secondary' => 'bg-canvas text-ink border border-border-strong hover:border-ink hover:bg-surface',
+        'danger' => 'bg-transparent text-danger border border-transparent hover:bg-danger-surface',
     ];
 
     $variantClass = $disabled
-        ? 'bg-disabled text-disabled border border-disabled pointer-events-none cursor-not-allowed'
+        ? 'bg-surface text-subtle border border-border pointer-events-none cursor-not-allowed'
         : ($variants[$variant] ?? $variants['ghost']);
 
-    $baseClass = "inline-flex items-center justify-center size-11 rounded-md transition duration-150 ease-out active:scale-[0.96] focus-visible:outline-none focus-visible:shadow-focus-ring shrink-0 {$variantClass}";
+    $baseClass = "inline-flex items-center justify-center size-11 transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent shrink-0 {$variantClass}";
 @endphp
 
 @if ($href)

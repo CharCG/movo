@@ -1,9 +1,9 @@
-<x-guest-layout title="Reset Password — Movo">
+<x-guest-layout :title="__('auth.reset.page_title')">
     <div class="flex flex-col gap-6">
         <div>
-            <h1 class="font-display text-heading-1 text-primary">{{ __('Reset Password') }}</h1>
-            <p class="text-body-s text-secondary mt-1.5">
-                {{ __('Choose a new password for your Movo account.') }}
+            <h1 class="text-heading-1 text-ink">{{ __('auth.reset.heading') }}</h1>
+            <p class="text-body-s text-muted mt-2">
+                {{ __('auth.reset.subtitle') }}
             </p>
         </div>
 
@@ -16,7 +16,7 @@
                 id="email"
                 name="email"
                 type="email"
-                :label="__('Email')"
+                :label="__('auth.login.email_label')"
                 :value="old('email', $request->email)"
                 required
                 autofocus
@@ -27,7 +27,7 @@
                 id="password"
                 name="password"
                 type="password"
-                :label="__('Password')"
+                :label="__('auth.login.password_label')"
                 required
                 autocomplete="new-password"
             />
@@ -36,13 +36,13 @@
                 id="password_confirmation"
                 name="password_confirmation"
                 type="password"
-                :label="__('Confirm Password')"
+                :label="__('auth.register.confirm_password_label')"
                 required
                 autocomplete="new-password"
             />
 
-            <x-ui.button type="submit" class="w-full">
-                {{ __('Reset Password') }}
+            <x-ui.button type="submit" size="lg" class="w-full">
+                {{ __('auth.reset.submit') }}
             </x-ui.button>
         </form>
     </div>

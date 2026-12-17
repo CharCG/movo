@@ -9,21 +9,12 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" referrerpolicy="no-referrer" />
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="min-h-screen flex flex-col bg-canvas font-sans text-primary antialiased">
-        <x-ui.app-header />
-
-        @isset($header)
-            <div class="border-b border-subtle bg-canvas">
-                <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-5">
-                    {{ $header }}
-                </div>
-            </div>
-        @endisset
+    <body class="min-h-screen flex flex-col bg-canvas font-sans text-ink antialiased">
+        <x-ui.app-header :transparent="$transparentHeader" />
 
         <main class="flex-1">
             {{ $slot }}

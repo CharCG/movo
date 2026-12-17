@@ -1,11 +1,11 @@
 <section>
     <header>
-        <h2 class="font-display text-heading-3 text-primary">
-            {{ __('Update Password') }}
+        <h2 class="text-heading-2 text-ink">
+            {{ __('auth.profile.password_heading') }}
         </h2>
 
-        <p class="mt-1 text-body-s text-secondary">
-            {{ __('Ensure your account is using a long, random password to stay secure.') }}
+        <p class="mt-1 text-body-s text-muted">
+            {{ __('auth.profile.password_subtitle') }}
         </p>
     </header>
 
@@ -17,7 +17,7 @@
             id="update_password_current_password"
             name="current_password"
             type="password"
-            :label="__('Current Password')"
+            :label="__('auth.profile.current_password')"
             :error="$errors->updatePassword->first('current_password')"
             autocomplete="current-password"
         />
@@ -26,7 +26,7 @@
             id="update_password_password"
             name="password"
             type="password"
-            :label="__('New Password')"
+            :label="__('auth.profile.new_password')"
             :error="$errors->updatePassword->first('password')"
             autocomplete="new-password"
         />
@@ -35,23 +35,15 @@
             id="update_password_password_confirmation"
             name="password_confirmation"
             type="password"
-            :label="__('Confirm Password')"
+            :label="__('auth.register.confirm_password_label')"
             :error="$errors->updatePassword->first('password_confirmation')"
             autocomplete="new-password"
         />
 
-        <div class="flex items-center gap-4">
-            <x-ui.button type="submit">{{ __('Save') }}</x-ui.button>
+        @if (session('status') === 'password-updated')
+            <x-ui.alert tone="success" dismissible>{{ __('nav.common.saved') }}</x-ui.alert>
+        @endif
 
-            @if (session('status') === 'password-updated')
-                <p
-                    x-data="{ show: true }"
-                    x-show="show"
-                    x-transition
-                    x-init="setTimeout(() => show = false, 2000)"
-                    class="text-body-s text-secondary"
-                >{{ __('Saved.') }}</p>
-            @endif
-        </div>
+        <x-ui.button type="submit">{{ __('nav.common.save') }}</x-ui.button>
     </form>
 </section>

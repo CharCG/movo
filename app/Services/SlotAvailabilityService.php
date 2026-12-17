@@ -10,11 +10,6 @@ use Illuminate\Database\Eloquent\Builder;
 
 class SlotAvailabilityService
 {
-    /**
-     * Build 1-hour time slots for a court on a given date.
-     *
-     * @return list<array{start: string, end: string, status: string, price: int}>
-     */
     public function forCourtOnDate(Court $court, string $date): array
     {
         $court->loadMissing('venue');

@@ -1,15 +1,15 @@
 <section
     x-data="{ open: @js($errors->userDeletion->isNotEmpty()) }"
     x-on:keydown.escape.window="open = false"
-    class="space-y-6"
+    class="space-y-5"
 >
     <header>
-        <h2 class="font-display text-heading-3 text-primary">
-            {{ __('Delete Account') }}
+        <h2 class="text-heading-2 text-danger">
+            {{ __('auth.profile.delete_heading') }}
         </h2>
 
-        <p class="mt-1 text-body-s text-secondary">
-            {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.') }}
+        <p class="mt-2 text-body-s text-muted">
+            {{ __('auth.profile.delete_subtitle') }}
         </p>
     </header>
 
@@ -18,7 +18,7 @@
         variant="danger"
         x-on:click="open = true"
     >
-        {{ __('Delete Account') }}
+        {{ __('auth.profile.delete_submit') }}
     </x-ui.button>
 
     <div
@@ -29,25 +29,25 @@
         aria-modal="true"
     >
         <div
-            class="fixed inset-0 bg-black/40 transition-opacity"
+            class="fixed inset-0 bg-ink/50 transition-opacity duration-150"
             x-on:click="open = false"
         ></div>
 
         <form
             method="post"
             action="{{ route('profile.destroy') }}"
-            class="relative w-full max-w-lg rounded-xl border border-subtle bg-canvas p-6 shadow-overlay space-y-5"
+            class="relative w-full max-w-lg border border-border-strong bg-canvas p-6 sm:p-8 space-y-5"
         >
             @csrf
             @method('delete')
 
             <div>
-                <h2 class="font-display text-heading-3 text-primary">
-                    {{ __('Are you sure you want to delete your account?') }}
+                <h2 class="text-heading-3 text-ink">
+                    {{ __('auth.profile.delete_confirm_heading') }}
                 </h2>
 
-                <p class="mt-1.5 text-body-s text-secondary">
-                    {{ __('Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.') }}
+                <p class="mt-2 text-body-s text-muted">
+                    {{ __('auth.profile.delete_confirm_subtitle') }}
                 </p>
             </div>
 
@@ -55,18 +55,18 @@
                 id="delete_account_password"
                 name="password"
                 type="password"
-                :label="__('Password')"
-                :placeholder="__('Password')"
+                :label="__('auth.login.password_label')"
+                :placeholder="__('auth.login.password_placeholder')"
                 :error="$errors->userDeletion->first('password')"
             />
 
             <div class="flex justify-end gap-3">
                 <x-ui.button type="button" variant="secondary" x-on:click="open = false">
-                    {{ __('Cancel') }}
+                    {{ __('nav.common.cancel') }}
                 </x-ui.button>
 
                 <x-ui.button type="submit" variant="danger">
-                    {{ __('Delete Account') }}
+                    {{ __('auth.profile.delete_submit') }}
                 </x-ui.button>
             </div>
         </form>

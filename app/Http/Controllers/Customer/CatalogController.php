@@ -16,37 +16,7 @@ use Illuminate\View\View;
 
 class CatalogController extends Controller
 {
-    public function home(): View
-    {
-        $sportCategories = SportCategory::query()
-            ->orderBy('name')
-            ->get(['id', 'name', 'slug', 'icon']);
-
-        $cities = Venue::query()
-            ->publiclyVisible()
-            ->select('city')
-            ->distinct()
-            ->orderBy('city')
-            ->pluck('city');
-
-        $venues = Venue::query()
-            ->publiclyVisible()
-            ->with('sportCategory')
-            ->withMin(['courts' => fn (Builder $q) => $q->where('is_active', true)], 'price_per_hour')
-            ->withAvg('reviews', 'rating')
-            ->withCount('reviews')
-            ->latest('id')
-            ->take(6)
-            ->get();
-
-        return view('customer.home', [
-            'sportCategories' => $sportCategories,
-            'cities' => $cities,
-            'venues' => $venues,
-        ]);
-    }
-
-    public function index(Request $request): View
+    public function home(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
         $sport = trim((string) $request->query('sport', ''));
@@ -65,7 +35,8 @@ class CatalogController extends Controller
             $needle = '%'.Str::lower($search).'%';
             $query->where(function (Builder $q) use ($needle): void {
                 $q->whereRaw('LOWER(name) LIKE ?', [$needle])
-                    ->orWhereRaw('LOWER(city) LIKE ?', [$needle]);
+                    ->orWhereRaw('LOWER(city) LIKE ?', [$needle])
+                    ->orWhereRaw('LOWER(address) LIKE ?', [$needle]);
             });
         }
 
@@ -85,6 +56,21 @@ class CatalogController extends Controller
 
         $venues = $query->paginate(9)->withQueryString();
 
+        $filters = [
+            'q' => $search,
+            'sport' => $sport,
+            'city' => $city,
+            'date' => $date,
+            'sort' => $sort,
+        ];
+
+        if ($request->header('X-Partial') === 'venues') {
+            return view('customer.partials.venue-results', [
+                'venues' => $venues,
+                'filters' => $filters,
+            ]);
+        }
+
         $sportCategories = SportCategory::query()
             ->orderBy('name')
             ->get(['id', 'name', 'slug', 'icon']);
@@ -96,17 +82,11 @@ class CatalogController extends Controller
             ->orderBy('city')
             ->pluck('city');
 
-        return view('customer.venues.index', [
+        return view('customer.home', [
             'venues' => $venues,
             'sportCategories' => $sportCategories,
             'cities' => $cities,
-            'filters' => [
-                'q' => $search,
-                'sport' => $sport,
-                'city' => $city,
-                'date' => $date,
-                'sort' => $sort,
-            ],
+            'filters' => $filters,
         ]);
     }
 
@@ -119,10 +99,12 @@ class CatalogController extends Controller
             'courts' => fn ($q) => $q->where('is_active', true)->orderBy('price_per_hour')->orderBy('id'),
             'reviews' => fn ($q) => $q->with('user')->latest('id'),
         ]);
-        $venue->loadAvg('reviews', 'rating')->loadCount('reviews');
+        $venue->setAttribute('reviews_count', $venue->reviews->count());
+        $venue->setAttribute('reviews_avg_rating', $venue->reviews->avg('rating'));
 
         $selectedCourt = $venue->courts->firstWhere('id', $request->integer('court'))
             ?? $venue->courts->first();
+        $selectedCourt?->setRelation('venue', $venue);
 
         $today = now()->startOfDay();
         $rawDate = (string) $request->query('date', '');
@@ -139,8 +121,9 @@ class CatalogController extends Controller
 
             return [
                 'value' => $day->toDateString(),
-                'day' => $offset === 0 ? 'Today' : $day->format('D'),
+                'day' => $day->copy()->locale(app()->getLocale())->isoFormat('ddd'),
                 'date' => $day->format('d'),
+                'is_today' => $offset === 0,
             ];
         })->all();
 
@@ -160,6 +143,7 @@ class CatalogController extends Controller
     public function slots(Request $request, Venue $venue, Court $court, SlotAvailabilityService $slotService): JsonResponse
     {
         abort_unless($venue->is_active && $court->is_active, 404);
+        $court->setRelation('venue', $venue);
 
         $validated = $request->validate([
             'date' => ['required', 'date_format:Y-m-d', 'after_or_equal:today'],

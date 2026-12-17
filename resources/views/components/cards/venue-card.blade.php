@@ -17,10 +17,10 @@
     use Illuminate\Support\Facades\Storage;
 
     $resolvedHref = $href ?? ($venue?->slug ? route('venues.show', $venue) : '#');
-    $resolvedName = $name ?? $venue?->name ?? 'Sports Venue';
+    $resolvedName = $name ?? $venue?->name ?? __('nav.common.venue_fallback');
     $resolvedCity = $city ?? $venue?->city;
     $resolvedSportName = $sportName ?? $venue?->sportCategory?->name;
-    $resolvedSportIcon = $sportIcon ?? $venue?->sportCategory?->icon ?? $resolvedSportName;
+    $resolvedSportIcon = $sportIcon ?? $venue?->sportCategory?->icon;
 
     $formatTime = static fn (?string $time): ?string => $time ? substr($time, 0, 5) : null;
     $resolvedOpen = $formatTime($openTime ?? $venue?->open_time);
@@ -39,73 +39,75 @@
 <a
     href="{{ $resolvedHref }}"
     {{ $attributes->merge([
-        'class' => 'group flex flex-col bg-canvas border border-subtle hover:border-selected rounded-lg overflow-hidden transition-colors focus-visible:outline-none focus-visible:shadow-focus-ring',
+        'class' => 'group flex flex-col bg-canvas border border-border hover:border-ink overflow-hidden transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent',
     ]) }}
 >
-    <div class="relative aspect-[3/2] w-full bg-muted overflow-hidden">
+    <div class="relative aspect-[3/2] w-full bg-surface overflow-hidden border-b border-border">
         @if ($resolvedCoverUrl)
             <img
                 src="{{ $resolvedCoverUrl }}"
                 alt="{{ $resolvedName }}"
                 loading="lazy"
-                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                class="w-full h-full object-cover"
             />
         @else
-            <div class="w-full h-full flex items-center justify-center text-secondary">
-                <x-icons.sport :icon="$resolvedSportIcon" class="text-2xl opacity-50" />
+            <div class="w-full h-full flex items-center justify-center text-muted">
+                <x-icons.sport :icon="$resolvedSportIcon" class="w-6 h-6 opacity-50" />
             </div>
         @endif
 
         @if ($resolvedSportName)
-            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 pl-2.5 pr-3 py-1.5 rounded-full bg-canvas/95 text-caption text-primary">
-                <x-icons.sport :icon="$resolvedSportIcon" class="text-[11px] text-brand" />
+            <span class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 bg-canvas text-caption text-ink">
+                <x-icons.sport :icon="$resolvedSportIcon" class="w-3.5 h-3.5 text-muted" />
                 <span>{{ $resolvedSportName }}</span>
             </span>
         @endif
+
+        <span class="absolute top-3 right-3 inline-flex items-center gap-1 px-3 py-1 bg-ink text-canvas text-caption tabular-nums">
+            @if (! is_null($resolvedRating) && (float) $resolvedRating > 0)
+                <x-icons.star class="w-3 h-3" />
+                <span>{{ number_format((float) $resolvedRating, 1) }}</span>
+                @if ($resolvedReviewCount > 0)
+                    <span class="text-canvas/75">({{ $resolvedReviewCount }})</span>
+                @endif
+            @else
+                <span>{{ __('nav.common.new') }}</span>
+            @endif
+        </span>
     </div>
 
-    <div class="p-5 flex flex-col gap-3 flex-1">
-        <div class="flex items-start justify-between gap-2">
-            <h3 class="font-display text-heading-3 text-primary truncate group-hover:text-brand transition-colors">
+    <div class="flex flex-col flex-1 divide-y divide-border">
+        <div class="px-5 py-4">
+            <h3 class="text-heading-3 text-ink truncate group-hover:text-accent transition-colors duration-150">
                 {{ $resolvedName }}
             </h3>
+        </div>
 
-            <span class="inline-flex items-center gap-1 shrink-0 text-body-s-medium text-primary">
-                <x-icons.star class="w-3.5 h-3.5 text-warning" />
-                @if (! is_null($resolvedRating) && (float) $resolvedRating > 0)
-                    <span>{{ number_format((float) $resolvedRating, 1) }}</span>
-                    @if ($resolvedReviewCount > 0)
-                        <span class="text-secondary font-normal">({{ $resolvedReviewCount }})</span>
-                    @endif
-                @else
-                    <span class="text-secondary font-normal">New</span>
+        @if ($resolvedCity || ($resolvedOpen && $resolvedClose))
+            <div class="grid {{ $resolvedCity && $resolvedOpen && $resolvedClose ? 'grid-cols-2 divide-x divide-border' : 'grid-cols-1' }} text-body-s text-muted tabular-nums">
+                @if ($resolvedCity)
+                    <div class="px-5 py-3 flex items-center gap-1.5 min-w-0">
+                        <x-icons.location-dot class="w-3.5 h-3.5 shrink-0" />
+                        <span class="truncate">{{ $resolvedCity }}</span>
+                    </div>
                 @endif
-            </span>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-body-s text-secondary">
-            @if ($resolvedCity)
-                <span class="inline-flex items-center gap-1.5">
-                    <x-icons.location-dot class="w-4 h-4 shrink-0" />
-                    <span class="truncate">{{ $resolvedCity }}</span>
-                </span>
-            @endif
-
-            @if ($resolvedOpen && $resolvedClose)
-                <span class="inline-flex items-center gap-1.5">
-                    <x-icons.clock class="w-4 h-4 shrink-0" />
-                    <span>{{ $resolvedOpen }}–{{ $resolvedClose }}</span>
-                </span>
-            @endif
-        </div>
+                @if ($resolvedOpen && $resolvedClose)
+                    <div class="px-5 py-3 flex items-center gap-1.5 min-w-0">
+                        <x-icons.clock class="w-3.5 h-3.5 shrink-0" />
+                        <span class="truncate">{{ $resolvedOpen }}–{{ $resolvedClose }}</span>
+                    </div>
+                @endif
+            </div>
+        @endif
 
         @if (! is_null($resolvedPrice))
-            <div class="mt-auto pt-1 flex items-baseline gap-1.5">
-                <span class="text-caption text-secondary">From</span>
-                <span class="font-display text-heading-3 text-primary">
+            <div class="mt-auto px-5 py-4 flex items-baseline gap-1.5 tabular-nums">
+                <span class="text-caption text-muted">{{ __('nav.common.from') }}</span>
+                <span class="text-heading-3 text-ink">
                     Rp{{ number_format((int) $resolvedPrice, 0, ',', '.') }}
                 </span>
-                <span class="text-body-s text-secondary">/ hour</span>
+                <span class="text-body-s text-muted">{{ __('nav.common.per_hour_slash') }}</span>
             </div>
         @endif
     </div>

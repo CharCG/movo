@@ -1,29 +1,21 @@
-<x-guest-layout>
+<x-guest-layout :title="__('auth.login.page_title')">
     <x-slot:brandPanel>
         <x-ui.auth-brand-panel
-            headline="Your next game starts here."
-            :benefits="[
-                'See open time slots live',
-                'Book and pay in one flow',
-                'Keep every booking in one place',
-            ]"
+            :headline="__('auth.brand.login_headline')"
+            :benefits="__('auth.brand.login_benefits')"
         />
     </x-slot:brandPanel>
 
     <div class="flex flex-col gap-6">
         <div>
-            <h1 class="font-display text-heading-1 text-primary">Welcome back</h1>
-            <p class="text-body-s text-secondary mt-1.5">
-                Log in to book a venue or manage yours.
+            <h1 class="text-heading-1 text-ink">{{ __('auth.login.heading') }}</h1>
+            <p class="text-body-s text-muted mt-2">
+                {{ __('auth.login.subtitle') }}
             </p>
         </div>
 
         @if (session('status'))
             <x-ui.alert tone="success">{{ session('status') }}</x-ui.alert>
-        @endif
-
-        @if ($errors->any())
-            <x-ui.alert tone="danger">{{ $errors->first() }}</x-ui.alert>
         @endif
 
         <form method="POST" action="{{ route('login') }}" class="flex flex-col gap-5">
@@ -32,8 +24,8 @@
             <x-ui.input
                 name="email"
                 type="email"
-                label="Email"
-                placeholder="name@email.com"
+                :label="__('auth.login.email_label')"
+                :placeholder="__('auth.login.email_placeholder')"
                 required
                 autofocus
                 autocomplete="username"
@@ -42,30 +34,31 @@
             <x-ui.input
                 name="password"
                 type="password"
-                label="Password"
-                placeholder="Enter your password"
+                :label="__('auth.login.password_label')"
+                :placeholder="__('auth.login.password_placeholder')"
                 required
                 autocomplete="current-password"
             />
 
             <div class="flex items-center justify-between gap-4">
-                <x-ui.checkbox name="remember" label="Remember me" />
+                <x-ui.checkbox name="remember" :label="__('auth.login.remember')" />
 
                 @if (Route::has('password.request'))
                     <x-ui.text-link :href="route('password.request')">
-                        Forgot password?
+                        {{ __('auth.login.forgot_password') }}
                     </x-ui.text-link>
                 @endif
             </div>
 
-            <x-ui.button type="submit" class="w-full">
-                Log in
+            <x-ui.button type="submit" size="lg" class="w-full">
+                <span>{{ __('auth.login.submit') }}</span>
+                <x-icons.arrow-right class="w-4 h-4" />
             </x-ui.button>
         </form>
 
-        <p class="text-body-s text-secondary text-center">
-            Don't have an account?
-            <x-ui.text-link :href="route('register')" class="ml-1">Sign up</x-ui.text-link>
+        <p class="text-body-s text-muted text-center">
+            {{ __('auth.login.no_account') }}
+            <x-ui.text-link :href="route('register')" class="ml-1">{{ __('auth.login.signup_link') }}</x-ui.text-link>
         </p>
     </div>
 </x-guest-layout>

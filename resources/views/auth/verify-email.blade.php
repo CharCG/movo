@@ -1,15 +1,15 @@
-<x-guest-layout title="Verify Email — Movo">
+<x-guest-layout :title="__('auth.verify.page_title')">
     <div class="flex flex-col gap-6">
         <div>
-            <h1 class="font-display text-heading-1 text-primary">{{ __('Verify your email') }}</h1>
-            <p class="text-body-s text-secondary mt-1.5">
-                {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
+            <h1 class="text-heading-1 text-ink">{{ __('auth.verify.heading') }}</h1>
+            <p class="text-body-s text-muted mt-2">
+                {{ __('auth.verify.subtitle') }}
             </p>
         </div>
 
         @if (session('status') == 'verification-link-sent')
             <x-ui.alert tone="success">
-                {{ __('A new verification link has been sent to the email address you provided during registration.') }}
+                {{ __('auth.verify.sent') }}
             </x-ui.alert>
         @endif
 
@@ -18,7 +18,7 @@
                 @csrf
 
                 <x-ui.button type="submit">
-                    {{ __('Resend Verification Email') }}
+                    {{ __('auth.verify.resend') }}
                 </x-ui.button>
             </form>
 
@@ -26,7 +26,7 @@
                 @csrf
 
                 <x-ui.button variant="ghost" type="submit">
-                    {{ __('Log Out') }}
+                    {{ __('nav.logout') }}
                 </x-ui.button>
             </form>
         </div>

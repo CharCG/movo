@@ -9,25 +9,26 @@
 
 @php
     $variants = [
-        'primary' => 'bg-brand text-on-brand hover:bg-brand-hover active:bg-brand-pressed border border-transparent',
-        'secondary' => 'bg-canvas text-primary border border-input hover:border-hover hover:bg-subtle active:bg-muted',
-        'danger' => 'bg-danger text-on-brand hover:bg-danger-hover active:bg-danger-pressed border border-transparent',
-        'ghost' => 'bg-transparent text-secondary hover:text-primary hover:bg-subtle border border-transparent',
+        'primary' => 'bg-accent text-canvas border border-accent hover:bg-accent-hover hover:border-accent-hover',
+        'secondary' => 'bg-canvas text-ink border border-border-strong hover:border-ink hover:bg-surface',
+        'white' => 'bg-canvas text-ink border border-canvas hover:bg-surface',
+        'danger' => 'bg-danger text-canvas border border-danger hover:bg-danger/90',
+        'ghost' => 'bg-transparent text-muted border border-transparent hover:text-ink hover:bg-surface',
     ];
 
     $sizes = [
-        'sm' => 'h-10 px-4 text-label-m rounded-md gap-2',
-        'md' => 'h-12 px-6 text-button-l rounded-md gap-2',
-        'lg' => 'h-12 px-6 text-button-l rounded-md gap-2',
+        'sm' => 'h-10 px-4 text-label gap-2',
+        'md' => 'h-11 px-5 text-label gap-2',
+        'lg' => 'h-12 px-6 text-body-m font-medium gap-2',
     ];
 
     $isDisabled = $disabled || $loading;
     $variantClass = $isDisabled
-        ? 'bg-disabled text-disabled border border-disabled pointer-events-none cursor-not-allowed'
+        ? 'bg-surface text-subtle border border-border pointer-events-none cursor-not-allowed'
         : ($variants[$variant] ?? $variants['primary']);
     $sizeClass = $sizes[$size] ?? $sizes['md'];
 
-    $baseClass = "relative inline-flex items-center justify-center font-semibold transition duration-150 ease-out active:scale-[0.96] disabled:bg-disabled disabled:text-disabled disabled:border-disabled disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:shadow-focus-ring whitespace-nowrap select-none {$sizeClass} {$variantClass}";
+    $baseClass = "relative inline-flex items-center justify-center font-medium transition-colors duration-150 disabled:bg-surface disabled:text-subtle disabled:border-border disabled:pointer-events-none disabled:cursor-not-allowed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent whitespace-nowrap select-none {$sizeClass} {$variantClass}";
 @endphp
 
 @if ($href)

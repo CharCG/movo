@@ -3,12 +3,12 @@
 ])
 
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="{{ __('Pagination Navigation') }}" {{ $attributes->merge(['class' => 'flex items-center gap-1']) }}>
+    <nav role="navigation" aria-label="{{ __('nav.aria.pagination') }}" {{ $attributes->merge(['class' => 'flex items-center gap-1 tabular-nums']) }}>
         @if ($paginator->onFirstPage())
             <span
                 aria-disabled="true"
                 aria-label="{{ __('pagination.previous') }}"
-                class="inline-flex items-center justify-center size-11 rounded-md border border-disabled bg-disabled text-disabled cursor-not-allowed"
+                class="inline-flex items-center justify-center size-11 border border-border bg-surface text-subtle cursor-not-allowed"
             >
                 <x-icons.chevron-left class="w-4 h-4" />
             </span>
@@ -17,7 +17,7 @@
                 href="{{ $paginator->previousPageUrl() }}"
                 rel="prev"
                 aria-label="{{ __('pagination.previous') }}"
-                class="inline-flex items-center justify-center size-11 rounded-md border border-input bg-canvas text-primary hover:border-hover hover:bg-subtle focus-visible:outline-none focus-visible:shadow-focus-ring transition-colors"
+                class="inline-flex items-center justify-center size-11 border border-border-strong bg-canvas text-ink hover:border-ink hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-150"
             >
                 <x-icons.chevron-left class="w-4 h-4" />
             </a>
@@ -25,7 +25,7 @@
 
         @foreach ($paginator->links()->elements as $element)
             @if (is_string($element))
-                <span class="inline-flex items-center justify-center size-11 text-label-m text-secondary select-none">
+                <span class="inline-flex items-center justify-center size-11 text-label text-muted select-none">
                     {{ $element }}
                 </span>
             @endif
@@ -35,15 +35,15 @@
                     @if ($page == $paginator->currentPage())
                         <span
                             aria-current="page"
-                            class="inline-flex items-center justify-center size-11 rounded-md bg-brand text-on-brand text-label-m"
+                            class="inline-flex items-center justify-center size-11 border border-ink bg-ink text-canvas text-label"
                         >
                             {{ $page }}
                         </span>
                     @else
                         <a
                             href="{{ $url }}"
-                            aria-label="{{ __('Go to page :page', ['page' => $page]) }}"
-                            class="inline-flex items-center justify-center size-11 rounded-md text-label-m text-primary hover:bg-subtle focus-visible:outline-none focus-visible:shadow-focus-ring transition-colors"
+                            aria-label="{{ __('nav.aria.go_to_page', ['page' => $page]) }}"
+                            class="inline-flex items-center justify-center size-11 border border-transparent text-label text-ink hover:border-border hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-150"
                         >
                             {{ $page }}
                         </a>
@@ -57,7 +57,7 @@
                 href="{{ $paginator->nextPageUrl() }}"
                 rel="next"
                 aria-label="{{ __('pagination.next') }}"
-                class="inline-flex items-center justify-center size-11 rounded-md border border-input bg-canvas text-primary hover:border-hover hover:bg-subtle focus-visible:outline-none focus-visible:shadow-focus-ring transition-colors"
+                class="inline-flex items-center justify-center size-11 border border-border-strong bg-canvas text-ink hover:border-ink hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent transition-colors duration-150"
             >
                 <x-icons.chevron-right class="w-4 h-4" />
             </a>
@@ -65,7 +65,7 @@
             <span
                 aria-disabled="true"
                 aria-label="{{ __('pagination.next') }}"
-                class="inline-flex items-center justify-center size-11 rounded-md border border-disabled bg-disabled text-disabled cursor-not-allowed"
+                class="inline-flex items-center justify-center size-11 border border-border bg-surface text-subtle cursor-not-allowed"
             >
                 <x-icons.chevron-right class="w-4 h-4" />
             </span>

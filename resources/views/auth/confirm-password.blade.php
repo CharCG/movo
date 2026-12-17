@@ -1,9 +1,9 @@
-<x-guest-layout title="Confirm Password — Movo">
+<x-guest-layout :title="__('auth.confirm.page_title')">
     <div class="flex flex-col gap-6">
         <div>
-            <h1 class="font-display text-heading-1 text-primary">{{ __('Confirm password') }}</h1>
-            <p class="text-body-s text-secondary mt-1.5">
-                {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
+            <h1 class="text-heading-1 text-ink">{{ __('auth.confirm.heading') }}</h1>
+            <p class="text-body-s text-muted mt-2">
+                {{ __('auth.confirm.subtitle') }}
             </p>
         </div>
 
@@ -14,13 +14,13 @@
                 id="password"
                 name="password"
                 type="password"
-                :label="__('Password')"
+                :label="__('auth.login.password_label')"
                 required
                 autocomplete="current-password"
             />
 
-            <x-ui.button type="submit" class="w-full">
-                {{ __('Confirm') }}
+            <x-ui.button type="submit" size="lg" class="w-full">
+                {{ __('auth.confirm.submit') }}
             </x-ui.button>
         </form>
     </div>
