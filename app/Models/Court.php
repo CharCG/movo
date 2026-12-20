@@ -12,21 +12,14 @@ class Court extends Model
         'is_active' => true,
     ];
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'venue_id',
         'name',
         'surface_type',
         'price_per_hour',
-        'image',
         'is_active',
     ];
-
-    /**
-     * @return array<string, string>
-     */
+    
     protected function casts(): array
     {
         return [

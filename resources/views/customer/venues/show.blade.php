@@ -157,7 +157,7 @@
                         @if ($venue->reviews_count > 0)
                             <x-icons.star class="w-3.5 h-3.5 shrink-0" />
                             <span>{{ number_format((float) $venue->reviews_avg_rating, 1) }}</span>
-                            <span class="text-muted font-normal">({{ trans_choice('customer.venue_detail.reviews_count', $venue->reviews_count, ['count' => $venue->reviews_count]) }})</span>
+                            <span class="text-muted font-normal">({{ __('customer.venue_detail.reviews_count', ['count' => $venue->reviews_count]) }})</span>
                         @else
                             <span class="text-muted font-normal">{{ __('customer.venue_detail.no_reviews_yet') }}</span>
                         @endif

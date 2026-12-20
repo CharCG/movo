@@ -18,6 +18,7 @@
             name="current_password"
             type="password"
             :label="__('auth.profile.current_password')"
+            :placeholder="__('auth.login.password_placeholder')"
             :error="$errors->updatePassword->first('current_password')"
             autocomplete="current-password"
         />
@@ -27,6 +28,7 @@
             name="password"
             type="password"
             :label="__('auth.profile.new_password')"
+            :placeholder="__('auth.register.password_placeholder')"
             :error="$errors->updatePassword->first('password')"
             autocomplete="new-password"
         />
@@ -36,6 +38,7 @@
             name="password_confirmation"
             type="password"
             :label="__('auth.register.confirm_password_label')"
+            :placeholder="__('auth.register.confirm_password_placeholder')"
             :error="$errors->updatePassword->first('password_confirmation')"
             autocomplete="new-password"
         />

@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Payment extends Model
 {
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'booking_id',
         'gateway_reference',
@@ -19,10 +16,7 @@ class Payment extends Model
         'payment_status',
         'paid_at',
     ];
-
-    /**
-     * @return array<string, string>
-     */
+    
     protected function casts(): array
     {
         return [

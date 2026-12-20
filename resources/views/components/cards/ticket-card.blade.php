@@ -1,10 +1,12 @@
 @props([
     'booking',
+    'variant' => 'customer',
 ])
 
 @php
     use App\Enums\BookingStatus;
 
+    $isVendor = $variant === 'vendor';
     $court = $booking->court;
     $venue = $court?->venue;
     $sportName = $venue?->sportCategory?->name;
@@ -20,7 +22,8 @@
     $addressFull = $venue?->fullAddress();
     $payment = $booking->latestPayment;
 
-    $rawPhone = preg_replace('/\D+/', '', (string) ($venue?->vendor?->phone ?? ''));
+    $contactPhoneRaw = $isVendor ? ($booking->user?->phone ?? '') : ($venue?->vendor?->phone ?? '');
+    $rawPhone = preg_replace('/\D+/', '', (string) $contactPhoneRaw);
     if ($rawPhone !== '' && str_starts_with($rawPhone, '0')) {
         $rawPhone = '62'.substr($rawPhone, 1);
     }
@@ -74,16 +77,36 @@
                 @endif
             </div>
 
-            <div class="min-w-0 flex-1">
-                <p class="text-heading-2 text-ink truncate">
-                    {{ $court?->name }}
-                </p>
+            <div class="min-w-0 flex-1 flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                    <p class="text-heading-2 text-ink truncate">
+                        {{ $court?->name }}
+                    </p>
 
-                @if ($venue?->name)
-                    <p class="text-body-s text-muted truncate mt-0.5">{{ $venue->name }}</p>
-                @endif
+                    @if ($venue?->name)
+                        <p class="text-body-s text-muted truncate mt-0.5">{{ $venue->name }}</p>
+                    @endif
+                </div>
+
+                <x-ui.badge :status="$booking->status" size="md" class="shrink-0" />
             </div>
         </div>
+
+        {{-- Customer (Vendor Variant) --}}
+        @if ($isVendor)
+            <div class="px-6 sm:px-8 py-4 sm:py-5">
+                <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
+                    <x-icons.user class="w-3.5 h-3.5 shrink-0" />
+                    <span>{{ __('vendor.booking_detail.customer_label') }}</span>
+                </p>
+                <p class="text-body-m font-medium text-ink mt-1">
+                    {{ $booking->user?->name ?? __('nav.common.customer_fallback') }}@if ($booking->user?->phone) <span class="font-normal text-muted tabular-nums">({{ $booking->user->phone }})</span>@endif
+                </p>
+                @if ($booking->user?->email)
+                    <p class="text-body-s text-muted mt-0.5">{{ $booking->user->email }}</p>
+                @endif
+            </div>
+        @endif
 
         {{-- Location --}}
         @if ($addressFull)
@@ -103,7 +126,7 @@
                     <x-icons.calendar class="w-3.5 h-3.5 shrink-0" />
                     <span>{{ __('customer.detail.date_label') }}</span>
                 </p>
-                <p class="text-body-m font-semibold text-ink mt-1 tabular-nums">{{ $dateLabel }}</p>
+                <p class="text-body-m font-medium text-ink mt-1 tabular-nums">{{ $dateLabel }}</p>
             </div>
 
             <div class="px-6 sm:px-8 py-4 sm:py-5">
@@ -111,9 +134,9 @@
                     <x-icons.clock class="w-3.5 h-3.5 shrink-0" />
                     <span>{{ __('customer.detail.time_duration_label') }}</span>
                 </p>
-                <p class="text-body-m font-semibold text-ink mt-1 tabular-nums">
+                <p class="text-body-m font-medium text-ink mt-1 tabular-nums">
                     @if ($timeSummary !== '')
-                        {{ $timeSummary }} ({{ trans_choice('customer.detail.duration_hours', $slotCount, ['count' => $slotCount]) }})
+                        {{ $timeSummary }} ({{ __('customer.detail.duration_hours', ['count' => $slotCount]) }})
                     @else
                         —
                     @endif
@@ -125,7 +148,7 @@
         <div class="px-6 sm:px-8 py-5 sm:py-6 space-y-5 mt-auto">
             <div class="space-y-3">
                 <x-ui.summary-row
-                    :label="trans_choice('customer.checkout.hours_line', $slotCount, ['price' => $unitPriceFormatted, 'count' => $slotCount])"
+                    :label="__('customer.checkout.hours_line', ['price' => $unitPriceFormatted, 'count' => $slotCount])"
                     :value="$totalFormatted"
                 />
 
@@ -144,44 +167,66 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1" data-no-capture="true">
-                @if ($booking->status === BookingStatus::Paid)
+                @if ($isVendor)
                     @if ($waUrl)
                         <x-ui.button :href="$waUrl" target="_blank" rel="noopener noreferrer">
                             <x-icons.phone class="w-3.5 h-3.5" />
-                            <span>{{ __('customer.detail.chat_venue') }}</span>
+                            <span>{{ __('vendor.booking_detail.chat_customer') }}</span>
                         </x-ui.button>
                     @endif
 
-                    <x-ui.button
-                        type="button"
-                        variant="secondary"
-                        @click="downloadInvoice()"
-                        x-bind:disabled="downloading"
-                    >
-                        <x-icons.receipt class="w-3.5 h-3.5" />
-                        <span x-show="!downloading">{{ __('customer.detail.download_invoice') }}</span>
-                        <span x-show="downloading" x-cloak>{{ __('customer.detail.downloading_invoice') }}</span>
-                    </x-ui.button>
-                @elseif ($booking->status === BookingStatus::Pending)
-                    <x-ui.button :href="route('customer.checkout.show', $booking)">
-                        {{ __('customer.detail.complete_payment') }}
-                    </x-ui.button>
-
-                    <form
-                        method="POST"
-                        action="{{ route('customer.bookings.cancel', $booking) }}"
-                        onsubmit="return confirm(@js(__('customer.checkout.cancel_confirm')))"
-                    >
-                        @csrf
-                        <x-ui.button type="submit" variant="secondary">
-                            {{ __('customer.checkout.cancel_booking') }}
+                    @if ($booking->status === BookingStatus::Paid)
+                        <x-ui.button
+                            type="button"
+                            variant="secondary"
+                            @click="downloadInvoice()"
+                            x-bind:disabled="downloading"
+                        >
+                            <x-icons.receipt class="w-3.5 h-3.5" />
+                            <span x-show="!downloading">{{ __('customer.detail.download_invoice') }}</span>
+                            <span x-show="downloading" x-cloak>{{ __('customer.detail.downloading_invoice') }}</span>
                         </x-ui.button>
-                    </form>
-                @elseif ($venue)
-                    <x-ui.button :href="route('venues.show', $venue)">
-                        <x-icons.repeat class="w-3.5 h-3.5" />
-                        <span>{{ __('customer.detail.book_again') }}</span>
-                    </x-ui.button>
+                    @endif
+                @else
+                    @if ($booking->status === BookingStatus::Paid)
+                        @if ($waUrl)
+                            <x-ui.button :href="$waUrl" target="_blank" rel="noopener noreferrer">
+                                <x-icons.phone class="w-3.5 h-3.5" />
+                                <span>{{ __('customer.detail.chat_venue') }}</span>
+                            </x-ui.button>
+                        @endif
+
+                        <x-ui.button
+                            type="button"
+                            variant="secondary"
+                            @click="downloadInvoice()"
+                            x-bind:disabled="downloading"
+                        >
+                            <x-icons.receipt class="w-3.5 h-3.5" />
+                            <span x-show="!downloading">{{ __('customer.detail.download_invoice') }}</span>
+                            <span x-show="downloading" x-cloak>{{ __('customer.detail.downloading_invoice') }}</span>
+                        </x-ui.button>
+                    @elseif ($booking->status === BookingStatus::Pending)
+                        <x-ui.button :href="route('customer.checkout.show', $booking)">
+                            {{ __('customer.detail.complete_payment') }}
+                        </x-ui.button>
+
+                        <form
+                            method="POST"
+                            action="{{ route('customer.bookings.cancel', $booking) }}"
+                            onsubmit="return confirm(@js(__('customer.checkout.cancel_confirm')))"
+                        >
+                            @csrf
+                            <x-ui.button type="submit" variant="secondary">
+                                {{ __('customer.checkout.cancel_booking') }}
+                            </x-ui.button>
+                        </form>
+                    @elseif ($venue)
+                        <x-ui.button :href="route('venues.show', $venue)">
+                            <x-icons.repeat class="w-3.5 h-3.5" />
+                            <span>{{ __('customer.detail.book_again') }}</span>
+                        </x-ui.button>
+                    @endif
                 @endif
             </div>
         </div>

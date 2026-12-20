@@ -8,6 +8,7 @@
     'error' => null,
     'optional' => false,
     'disabled' => false,
+    'inputClass' => '',
 ])
 
 @php
@@ -54,7 +55,7 @@
             @if ($resolvedError) aria-invalid="true" @endif
             @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
             {{ $attributes->except('class')->merge([
-                'class' => "h-11 w-full border pl-4 {$paddingRight} text-body-m placeholder:text-subtle focus:ring-0 transition-colors duration-150 {$stateClass}",
+                'class' => "h-11 w-full border pl-4 {$paddingRight} text-body-m placeholder:text-subtle focus:ring-0 transition-colors duration-150 {$stateClass} {$inputClass}",
             ]) }}
         />
 

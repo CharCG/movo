@@ -14,6 +14,8 @@ return [
         'paid' => 'Paid',
         'expired' => 'Expired',
         'cancelled' => 'Cancelled',
+        'active' => 'Active',
+        'inactive' => 'Inactive',
     ],
     'roles' => [
         'admin' => 'Admin',
@@ -21,7 +23,7 @@ return [
         'customer' => 'Customer',
     ],
     'footer' => [
-        'copyright' => '© :year Movo. Built for players, by players.',
+        'copyright' => '© :year Movo. All rights reserved.',
         'navigation' => 'Navigation',
         'connect' => 'Connect',
         'tagline' => 'Built for players, by players.',

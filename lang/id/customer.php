@@ -7,7 +7,7 @@ return [
         'hero_subtitle' => 'Cek slot real-time, bayar online, konfirmasi instan.',
         'search_label' => 'Cari',
         'search_placeholder' => 'Cari venue atau lokasi...',
-        'sport_label' => 'Olahraga',
+        'sport_label' => 'Kategori Olahraga',
         'all_sports' => 'Semua Olahraga',
         'city_label' => 'Kota',
         'all_cities' => 'Semua Kota',

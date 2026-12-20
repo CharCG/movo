@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('name', 150);
             $table->string('surface_type', 100)->nullable();
             $table->unsignedBigInteger('price_per_hour');
-            $table->string('image')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
 

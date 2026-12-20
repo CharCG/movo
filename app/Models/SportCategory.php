@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class SportCategory extends Model
 {
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'slug',

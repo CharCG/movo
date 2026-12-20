@@ -12,16 +12,12 @@ use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     protected $attributes = [
         'role' => UserRole::Customer->value,
     ];
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'email',
@@ -30,17 +26,11 @@ class User extends Authenticatable
         'role',
     ];
 
-    /**
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
-
-    /**
-     * @return array<string, string>
-     */
+    
     protected function casts(): array
     {
         return [
