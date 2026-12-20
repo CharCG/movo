@@ -1,28 +1,21 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+<x-app-layout :title="__('auth.profile.page_title')">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12">
+        <div class="max-w-2xl mx-auto space-y-8">
+            <header>
+                <h1 class="text-heading-1 text-ink">{{ __('auth.profile.heading') }}</h1>
+                <p class="text-body-m text-muted mt-2">{{ __('auth.profile.subtitle') }}</p>
+            </header>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
+            <div class="border border-border bg-canvas p-6 sm:p-8">
+                @include('profile.partials.update-profile-information-form')
             </div>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.update-password-form')
-                </div>
+            <div class="border border-border bg-canvas p-6 sm:p-8">
+                @include('profile.partials.update-password-form')
             </div>
 
-            <div class="p-4 sm:p-8 bg-white shadow sm:rounded-lg">
-                <div class="max-w-xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
+            <div class="border border-danger/40 bg-canvas p-6 sm:p-8">
+                @include('profile.partials.delete-user-form')
             </div>
         </div>
     </div>

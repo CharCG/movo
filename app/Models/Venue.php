@@ -25,7 +25,6 @@ class Venue extends Model
         'city',
         'address',
         'description',
-        'rules',
         'open_time',
         'close_time',
         'cover_image',
@@ -63,15 +62,21 @@ class Venue extends Model
     }
 
     #[Scope]
-    protected function active(Builder $query): Builder
-    {
-        return $query->where('is_active', true);
-    }
-
-    #[Scope]
     protected function publiclyVisible(Builder $query): Builder
     {
         return $query->where('is_active', true)
             ->whereHas('courts', fn (Builder $courtQuery) => $courtQuery->where('is_active', true));
+    }
+
+    public function fullAddress(): string
+    {
+        $address = (string) ($this->address ?? '');
+        $city = (string) ($this->city ?? '');
+
+        if ($city !== '' && ! str_contains(mb_strtolower($address), mb_strtolower($city))) {
+            return trim("{$address}, {$city}", ', ');
+        }
+
+        return $address !== '' ? $address : $city;
     }
 }

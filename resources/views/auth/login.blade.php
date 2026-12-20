@@ -1,47 +1,64 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+<x-guest-layout :title="__('auth.login.page_title')">
+    <x-slot:brandPanel>
+        <x-ui.auth-brand-panel
+            :headline="__('auth.brand.login_headline')"
+            :benefits="__('auth.brand.login_benefits')"
+        />
+    </x-slot:brandPanel>
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
-
-        <!-- Email Address -->
+    <div class="flex flex-col gap-6">
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <h1 class="text-heading-1 text-ink">{{ __('auth.login.heading') }}</h1>
+            <p class="text-body-s text-muted mt-2">
+                {{ __('auth.login.subtitle') }}
+            </p>
         </div>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        @if (session('status'))
+            <x-ui.alert tone="success">{{ session('status') }}</x-ui.alert>
+        @endif
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+        <form method="POST" action="{{ route('login') }}" class="flex flex-col gap-5">
+            @csrf
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+            <x-ui.input
+                name="email"
+                type="email"
+                :label="__('auth.login.email_label')"
+                :placeholder="__('auth.login.email_placeholder')"
+                required
+                autofocus
+                autocomplete="username"
+            />
 
-        <!-- Remember Me -->
-        <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">{{ __('Remember me') }}</span>
-            </label>
-        </div>
+            <x-ui.input
+                name="password"
+                type="password"
+                :label="__('auth.login.password_label')"
+                :placeholder="__('auth.login.password_placeholder')"
+                required
+                autocomplete="current-password"
+            />
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
-            @endif
+            <div class="flex items-center justify-between gap-4">
+                <x-ui.checkbox name="remember" :label="__('auth.login.remember')" />
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
+                @if (Route::has('password.request'))
+                    <x-ui.text-link :href="route('password.request')">
+                        {{ __('auth.login.forgot_password') }}
+                    </x-ui.text-link>
+                @endif
+            </div>
+
+            <x-ui.button type="submit" size="lg" class="w-full">
+                <span>{{ __('auth.login.submit') }}</span>
+                <x-icons.arrow-right class="w-4 h-4" />
+            </x-ui.button>
+        </form>
+
+        <p class="text-body-s text-muted text-center">
+            {{ __('auth.login.no_account') }}
+            <x-ui.text-link :href="route('register')" class="ml-1">{{ __('auth.login.signup_link') }}</x-ui.text-link>
+        </p>
+    </div>
 </x-guest-layout>

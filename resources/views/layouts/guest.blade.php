@@ -5,26 +5,40 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $title ?? config('app.name', 'Movo') }}</title>
 
-        <!-- Fonts -->
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
+    <body class="min-h-screen bg-canvas font-sans text-ink antialiased">
+        <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+            <div class="bg-canvas flex flex-col justify-between px-6 py-6 sm:px-12 lg:px-16">
+                <div class="flex items-center justify-between gap-4">
+                    <x-ui.back-link :href="route('home')" :label="__('nav.home')" />
+                    <x-ui.locale-switcher variant="plain" />
+                </div>
+
+                <div class="w-full max-w-[400px] mx-auto my-12">
+                    <div class="lg:hidden mb-8">
+                        <a href="{{ route('home') }}" class="inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+                            <x-ui.logo size="md" />
+                        </a>
+                    </div>
+
+                    {{ $slot }}
+                </div>
+
+                <p class="text-caption text-muted tabular-nums">© {{ date('Y') }} Movo</p>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
-            </div>
+            @isset($brandPanel)
+                {{ $brandPanel }}
+            @else
+                <x-ui.auth-brand-panel />
+            @endisset
         </div>
     </body>
 </html>

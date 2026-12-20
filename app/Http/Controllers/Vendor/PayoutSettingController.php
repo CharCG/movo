@@ -19,4 +19,3 @@ class PayoutSettingController extends Controller
         abort(501, 'Not implemented yet.');
     }
 }
-

@@ -21,15 +21,12 @@ use App\Http\Controllers\Vendor\VenueController as VendorVenueController;
 use App\Http\Controllers\Webhook\PaymentWebhookController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [CustomerCatalogController::class, 'home'])->name('home');
 
 Route::post('/locale/{locale}', LocaleController::class)
     ->whereIn('locale', ['id', 'en'])
     ->name('locale.switch');
 
-Route::get('/venues', [CustomerCatalogController::class, 'index'])->name('venues.index');
 Route::get('/venues/{venue:slug}', [CustomerCatalogController::class, 'show'])->name('venues.show');
 Route::get('/venues/{venue:slug}/courts/{court}/slots', [CustomerCatalogController::class, 'slots'])
     ->scopeBindings()
@@ -37,8 +34,14 @@ Route::get('/venues/{venue:slug}/courts/{court}/slots', [CustomerCatalogControll
 
 Route::post('/webhooks/payment', PaymentWebhookController::class)->name('webhooks.payment');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
+Route::get('/dashboard', function (\Illuminate\Http\Request $request) {
+    $user = $request->user();
+
+    return match (true) {
+        $user?->isAdmin() => redirect()->route('admin.dashboard'),
+        $user?->isVendor() => redirect()->route('vendor.dashboard'),
+        default => redirect()->route('home'),
+    };
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -58,6 +61,7 @@ Route::prefix('customer')
 
         Route::get('/bookings/{booking:booking_code}/checkout', [CustomerCheckoutController::class, 'show'])->name('checkout.show');
         Route::post('/bookings/{booking:booking_code}/pay', [CustomerCheckoutController::class, 'pay'])->name('checkout.pay');
+        Route::post('/bookings/{booking:booking_code}/sync-payment', [CustomerCheckoutController::class, 'sync'])->name('checkout.sync');
 
         Route::post('/bookings/{booking:booking_code}/reviews', [CustomerReviewController::class, 'store'])->name('reviews.store');
         Route::patch('/reviews/{review}', [CustomerReviewController::class, 'update'])->name('reviews.update');

@@ -11,11 +11,6 @@ enum BookingStatus: string
 
     public function label(): string
     {
-        return match ($this) {
-            self::Pending => 'Pending',
-            self::Paid => 'Paid',
-            self::Expired => 'Expired',
-            self::Cancelled => 'Cancelled',
-        };
+        return __('nav.status.'.$this->value);
     }
 }

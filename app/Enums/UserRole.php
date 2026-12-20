@@ -10,10 +10,6 @@ enum UserRole: string
 
     public function label(): string
     {
-        return match ($this) {
-            self::Admin => 'Admin',
-            self::Vendor => 'Vendor',
-            self::Customer => 'Customer',
-        };
+        return __('nav.roles.'.$this->value);
     }
 }
