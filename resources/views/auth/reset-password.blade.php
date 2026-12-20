@@ -17,6 +17,7 @@
                 name="email"
                 type="email"
                 :label="__('auth.login.email_label')"
+                :placeholder="__('auth.login.email_placeholder')"
                 :value="old('email', $request->email)"
                 required
                 autofocus
@@ -28,6 +29,7 @@
                 name="password"
                 type="password"
                 :label="__('auth.login.password_label')"
+                :placeholder="__('auth.register.password_placeholder')"
                 required
                 autocomplete="new-password"
             />
@@ -37,6 +39,7 @@
                 name="password_confirmation"
                 type="password"
                 :label="__('auth.register.confirm_password_label')"
+                :placeholder="__('auth.register.confirm_password_placeholder')"
                 required
                 autocomplete="new-password"
             />

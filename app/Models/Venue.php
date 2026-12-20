@@ -7,16 +7,14 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Venue extends Model
 {
     protected $attributes = [
         'is_active' => true,
     ];
-
-    /**
-     * @var list<string>
-     */
+    
     protected $fillable = [
         'vendor_id',
         'sport_category_id',
@@ -31,9 +29,6 @@ class Venue extends Model
         'is_active',
     ];
 
-    /**
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -78,5 +73,16 @@ class Venue extends Model
         }
 
         return $address !== '' ? $address : $city;
+    }
+
+    public function coverUrl(): ?string
+    {
+        if (! $this->cover_image) {
+            return null;
+        }
+
+        return str_starts_with($this->cover_image, 'http')
+            ? $this->cover_image
+            : Storage::disk(config('filesystems.media_disk', 'public'))->url($this->cover_image);
     }
 }

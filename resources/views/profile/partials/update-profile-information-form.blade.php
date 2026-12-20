@@ -22,6 +22,7 @@
             name="name"
             type="text"
             :label="__('auth.profile.name_label')"
+            :placeholder="__('auth.register.name_placeholder')"
             :value="$user->name"
             required
             autofocus
@@ -33,7 +34,7 @@
             name="phone"
             type="tel"
             :label="__('auth.register.phone_label')"
-            placeholder="081234567890"
+            :placeholder="__('auth.register.phone_placeholder')"
             :value="$user->phone"
             :optional="true"
             :helper="__('auth.register.phone_helper')"
@@ -46,6 +47,7 @@
                 name="email"
                 type="email"
                 :label="__('auth.login.email_label')"
+                :placeholder="__('auth.register.email_placeholder')"
                 :value="$user->email"
                 required
                 autocomplete="username"

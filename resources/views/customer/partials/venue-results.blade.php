@@ -7,7 +7,7 @@
     {{-- Results Meta Bar --}}
     <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
         <p class="text-label text-muted tabular-nums">
-            {{ trans_choice('customer.home.results_count', $venues->total(), ['count' => $venues->total()]) }}
+            {{ __('customer.home.results_count', ['count' => $venues->total()]) }}
             @if (! empty($filters['city']))
                 {{ __('customer.home.results_in_city', ['city' => $filters['city']]) }}
             @endif

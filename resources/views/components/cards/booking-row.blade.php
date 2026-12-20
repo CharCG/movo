@@ -69,15 +69,15 @@
         @endif
 
         {{-- Row 3: Date & Time --}}
-        <div class="flex-1 grid {{ $timeSummary !== '' ? 'grid-cols-2 divide-x divide-border' : 'grid-cols-1' }} text-body-s text-ink tabular-nums">
+        <div class="flex-1 grid {{ $timeSummary !== '' ? 'grid-cols-2 divide-x divide-border' : 'grid-cols-1' }} text-body-s text-muted tabular-nums">
             <div class="px-5 py-3 flex items-center gap-1.5 min-w-0">
-                <x-icons.calendar class="w-3.5 h-3.5 text-muted shrink-0" />
+                <x-icons.calendar class="w-3.5 h-3.5 shrink-0" />
                 <span class="truncate">{{ $dateLabel }}</span>
             </div>
 
             @if ($timeSummary !== '')
                 <div class="px-5 py-3 flex items-center gap-1.5 min-w-0">
-                    <x-icons.clock class="w-3.5 h-3.5 text-muted shrink-0" />
+                    <x-icons.clock class="w-3.5 h-3.5 shrink-0" />
                     <span class="truncate">{{ $timeSummary }}</span>
                 </div>
             @endif

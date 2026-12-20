@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Review extends Model
 {
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'booking_id',
         'user_id',
@@ -18,10 +15,7 @@ class Review extends Model
         'comment',
         'vendor_reply',
     ];
-
-    /**
-     * @return array<string, string>
-     */
+    
     protected function casts(): array
     {
         return [

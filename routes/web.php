@@ -11,6 +11,7 @@ use App\Http\Controllers\Customer\CheckoutController as CustomerCheckoutControll
 use App\Http\Controllers\Customer\ReviewController as CustomerReviewController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Vendor\ActiveVenueController as VendorActiveVenueController;
 use App\Http\Controllers\Vendor\BookingController as VendorBookingController;
 use App\Http\Controllers\Vendor\CourtController as VendorCourtController;
 use App\Http\Controllers\Vendor\DashboardController as VendorDashboardController;
@@ -73,6 +74,7 @@ Route::prefix('vendor')
     ->middleware(['auth', 'role:vendor'])
     ->group(function () {
         Route::get('/dashboard', VendorDashboardController::class)->name('dashboard');
+        Route::post('/active-venue', VendorActiveVenueController::class)->name('active-venue.switch');
         Route::resource('venues', VendorVenueController::class);
         Route::resource('venues.courts', VendorCourtController::class)->except(['show'])->scoped();
         Route::get('/schedule', [ScheduleController::class, 'index'])->name('schedule');

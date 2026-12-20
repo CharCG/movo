@@ -15,6 +15,7 @@
                 name="password"
                 type="password"
                 :label="__('auth.login.password_label')"
+                :placeholder="__('auth.login.password_placeholder')"
                 required
                 autocomplete="current-password"
             />

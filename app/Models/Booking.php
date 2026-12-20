@@ -9,7 +9,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
-use Illuminate\Support\Facades\Storage;
 
 class Booking extends Model
 {
@@ -17,9 +16,6 @@ class Booking extends Model
         'status' => BookingStatus::Pending->value,
     ];
 
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'booking_code',
         'user_id',
@@ -29,10 +25,7 @@ class Booking extends Model
         'status',
         'expires_at',
     ];
-
-    /**
-     * @return array<string, string>
-     */
+    
     protected function casts(): array
     {
         return [
@@ -128,14 +121,7 @@ class Booking extends Model
 
     public function coverUrl(): ?string
     {
-        $rawCover = $this->court?->image ?: $this->court?->venue?->cover_image;
-        if (! $rawCover) {
-            return null;
-        }
-
-        return str_starts_with($rawCover, 'http')
-            ? $rawCover
-            : Storage::disk(config('filesystems.media_disk', 'public'))->url($rawCover);
+        return $this->court?->venue?->coverUrl();
     }
 
     public function expireIfOverdue(): bool

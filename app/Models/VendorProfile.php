@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class VendorProfile extends Model
 {
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'user_id',
         'bank_name',

@@ -14,6 +14,8 @@ return [
         'paid' => 'Lunas',
         'expired' => 'Kedaluwarsa',
         'cancelled' => 'Dibatalkan',
+        'active' => 'Aktif',
+        'inactive' => 'Nonaktif',
     ],
     'roles' => [
         'admin' => 'Admin',
@@ -21,7 +23,7 @@ return [
         'customer' => 'Pelanggan',
     ],
     'footer' => [
-        'copyright' => '© :year Movo. Dibuat untuk pemain, oleh pemain.',
+        'copyright' => '© :year Movo. All rights reserved.',
         'navigation' => 'Navigasi',
         'connect' => 'Hubungi',
         'tagline' => 'Cek slot real-time, bayar online, konfirmasi instan.',

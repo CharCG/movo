@@ -102,7 +102,7 @@
                     name="phone"
                     type="tel"
                     :label="__('auth.register.phone_label')"
-                    placeholder="081234567890"
+                    :placeholder="__('auth.register.phone_placeholder')"
                     :optional="true"
                     :helper="__('auth.register.phone_helper')"
                     autocomplete="tel"
@@ -112,7 +112,7 @@
                     name="email"
                     type="email"
                     :label="__('auth.register.email_label')"
-                    :placeholder="__('auth.login.email_placeholder')"
+                    :placeholder="__('auth.register.email_placeholder')"
                     required
                     autocomplete="username"
                 />

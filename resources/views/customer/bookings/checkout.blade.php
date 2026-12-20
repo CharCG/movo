@@ -239,7 +239,7 @@
                         </p>
                         <p class="text-body-m font-semibold text-ink mt-1 tabular-nums">
                             @if ($timeSummary !== '')
-                                {{ $timeSummary }} ({{ trans_choice('customer.detail.duration_hours', $slotCount, ['count' => $slotCount]) }})
+                                {{ $timeSummary }} ({{ __('customer.detail.duration_hours', ['count' => $slotCount]) }})
                             @else
                                 —
                             @endif
@@ -252,7 +252,7 @@
                     <div class="space-y-3">
                         <x-ui.summary-row :label="__('customer.checkout.booking_code')" :value="$booking->booking_code" />
                         <x-ui.summary-row
-                            :label="trans_choice('customer.checkout.hours_line', $slotCount, ['price' => $unitPriceFormatted, 'count' => $slotCount])"
+                            :label="__('customer.checkout.hours_line', ['price' => $unitPriceFormatted, 'count' => $slotCount])"
                             :value="$totalFormatted"
                         />
                         <x-ui.summary-row :label="__('customer.checkout.total_to_pay')" :value="$totalFormatted" :emphasis="true" />

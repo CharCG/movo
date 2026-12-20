@@ -7,9 +7,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class BookingSlot extends Model
 {
-    /**
-     * @var list<string>
-     */
     protected $fillable = [
         'booking_id',
         'court_id',
@@ -18,10 +15,7 @@ class BookingSlot extends Model
         'end_time',
         'price',
     ];
-
-    /**
-     * @return array<string, string>
-     */
+    
     protected function casts(): array
     {
         return [

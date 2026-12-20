@@ -1,108 +1,4 @@
 @php
-    use App\Enums\BookingStatus;
-
-    $locale = app()->getLocale();
-
-    $statusConfig = match ($booking->status) {
-        BookingStatus::Paid => [
-            'wrap' => 'border border-success/25 border-l-2 border-l-success bg-success-surface text-success',
-            'icon' => 'circle-check',
-            'title' => __('customer.detail.paid_title'),
-            'subtitle' => __('customer.detail.paid_subtitle'),
-        ],
-        BookingStatus::Pending => [
-            'wrap' => 'border border-warning/25 border-l-2 border-l-warning bg-warning-surface text-warning',
-            'icon' => 'hourglass-half',
-            'title' => __('customer.detail.pending_title'),
-            'subtitle' => __('customer.detail.pending_subtitle', [
-                'code' => $booking->booking_code,
-                'time' => $booking->expires_at?->format('H:i') ?? '--:--',
-            ]),
-        ],
-        BookingStatus::Expired => [
-            'wrap' => 'border border-border border-l-2 border-l-border-strong bg-surface text-muted',
-            'icon' => 'circle-exclamation',
-            'title' => __('customer.detail.expired_title'),
-            'subtitle' => __('customer.detail.expired_subtitle', ['code' => $booking->booking_code]),
-        ],
-        BookingStatus::Cancelled => [
-            'wrap' => 'border border-danger/25 border-l-2 border-l-danger bg-danger-surface text-danger',
-            'icon' => 'circle-x',
-            'title' => __('customer.detail.cancelled_title'),
-            'subtitle' => null,
-        ],
-    };
-
-    $payment = $booking->latestPayment;
-    $paidDateLabel = $payment?->paid_at
-        ? $payment->paid_at->copy()->locale($locale)->isoFormat('D MMM, HH:mm')
-        : null;
-
-    $isPaid = $booking->status === BookingStatus::Paid;
-    $isPending = $booking->status === BookingStatus::Pending;
-    $isCancelled = $booking->status === BookingStatus::Cancelled;
-    $isExpired = $booking->status === BookingStatus::Expired;
-
-    $steps = [
-        [
-            'label' => __('customer.detail.step_booked'),
-            'time' => $booking->created_at?->copy()->locale($locale)->isoFormat('D MMM, HH:mm'),
-            'state' => 'done',
-            'icon' => 'check',
-        ],
-        [
-            'label' => __('customer.detail.step_payment'),
-            'time' => $isPaid
-                ? ($paidDateLabel ?? $payment?->created_at?->copy()->locale($locale)->isoFormat('D MMM, HH:mm'))
-                : ($isPending ? __('customer.detail.step_awaiting') : $payment?->created_at?->copy()->locale($locale)->isoFormat('D MMM, HH:mm')),
-            'state' => match (true) {
-                $isPaid => 'done',
-                $isPending => 'active',
-                $isCancelled => 'danger',
-                default => 'muted',
-            },
-            'icon' => match (true) {
-                $isPaid => 'check',
-                $isPending => 'wallet',
-                $isCancelled => 'x',
-                default => 'hourglass-half',
-            },
-        ],
-        [
-            'label' => match (true) {
-                $isPaid => __('customer.detail.step_confirmed'),
-                $isCancelled => __('customer.detail.step_cancelled'),
-                $isExpired => __('customer.detail.step_expired'),
-                default => __('customer.detail.step_confirmed'),
-            },
-            'time' => match (true) {
-                $isPaid => $paidDateLabel ?? $booking->updated_at?->copy()->locale($locale)->isoFormat('D MMM, HH:mm'),
-                $isCancelled => $booking->updated_at?->copy()->locale($locale)->isoFormat('D MMM, HH:mm'),
-                $isExpired => ($booking->expires_at ?? $booking->updated_at)?->copy()->locale($locale)->isoFormat('D MMM, HH:mm'),
-                default => null,
-            },
-            'state' => match (true) {
-                $isPaid => 'success',
-                $isCancelled => 'danger',
-                $isExpired => 'muted',
-                default => 'upcoming',
-            },
-            'icon' => match (true) {
-                $isPaid => 'check',
-                $isCancelled => 'x',
-                $isExpired => 'circle-exclamation',
-                default => 'circle-check',
-            },
-        ],
-    ];
-
-    $connector1Class = ($isPaid || $payment !== null) ? 'bg-accent' : 'bg-border';
-    $connector2Class = match (true) {
-        $isPaid => 'bg-accent',
-        $isCancelled => 'bg-danger/40',
-        default => 'bg-border',
-    };
-
     $isReviewable = $booking->isReviewable();
 @endphp
 
@@ -122,64 +18,7 @@
             <x-ui.alert tone="warning" dismissible>{{ session('warning') }}</x-ui.alert>
         @endif
 
-        {{-- Status Banner --}}
-        <section class="p-6 sm:p-8 space-y-2 {{ $statusConfig['wrap'] }}">
-            <div class="flex items-center gap-3">
-                <x-dynamic-component :component="'icons.'.$statusConfig['icon']" class="w-5 h-5 shrink-0" />
-                <h1 class="text-heading-2 sm:text-heading-1 text-ink">
-                    {{ $statusConfig['title'] }}
-                </h1>
-            </div>
-            @if (! empty($statusConfig['subtitle']))
-                <p class="text-body-m text-muted pl-8 tabular-nums">
-                    {{ $statusConfig['subtitle'] }}
-                </p>
-            @endif
-        </section>
-
-        {{-- Horizontal Booking Progress Tracker --}}
-        <section class="border border-border bg-canvas p-6 sm:p-8">
-            <div class="grid grid-cols-3 items-start">
-                @foreach ($steps as $index => $step)
-                    @php
-                        $nodeClass = match ($step['state']) {
-                            'done' => 'bg-accent text-canvas border-accent',
-                            'success' => 'bg-success-surface text-success border-success',
-                            'active' => 'bg-surface text-accent border-accent',
-                            'danger' => 'bg-danger-surface text-danger border-danger',
-                            'muted' => 'bg-surface text-muted border-border',
-                            default => 'bg-canvas text-subtle border-border',
-                        };
-                    @endphp
-
-                    <div class="relative flex flex-col items-center text-center min-w-0 px-2">
-                        @if ($index === 1)
-                            <div aria-hidden="true" class="absolute top-5 left-0 right-1/2 h-px {{ $connector1Class }}"></div>
-                        @elseif ($index === 2)
-                            <div aria-hidden="true" class="absolute top-5 left-0 right-1/2 h-px {{ $connector2Class }}"></div>
-                        @endif
-
-                        @if ($index === 0)
-                            <div aria-hidden="true" class="absolute top-5 left-1/2 right-0 h-px {{ $connector1Class }}"></div>
-                        @elseif ($index === 1)
-                            <div aria-hidden="true" class="absolute top-5 left-1/2 right-0 h-px {{ $connector2Class }}"></div>
-                        @endif
-
-                        <div class="relative z-10 size-10 border flex items-center justify-center shrink-0 transition-colors duration-150 {{ $nodeClass }}">
-                            <x-dynamic-component :component="'icons.'.$step['icon']" class="w-4 h-4" />
-                        </div>
-                        <p class="mt-3 text-label {{ $step['state'] === 'upcoming' ? 'text-muted' : 'text-ink' }}">
-                            {{ $step['label'] }}
-                        </p>
-                        @if ($step['time'])
-                            <p class="mt-1 text-caption text-muted truncate max-w-full tabular-nums">
-                                {{ $step['time'] }}
-                            </p>
-                        @endif
-                    </div>
-                @endforeach
-            </div>
-        </section>
+        <x-bookings.progress :booking="$booking" />
 
         {{-- E-Ticket Card --}}
         <x-cards.ticket-card :booking="$booking" />
@@ -233,7 +72,7 @@
                                     type="button"
                                     @click="rating = {{ $star }}"
                                     :aria-pressed="(rating >= {{ $star }}).toString()"
-                                    aria-label="{{ trans_choice('customer.review.star_label', $star, ['count' => $star]) }}"
+                                    aria-label="{{ __('customer.review.star_label', ['count' => $star]) }}"
                                     class="size-11 border flex items-center justify-center transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                     :class="rating >= {{ $star }} ? 'bg-star/10 border-star text-star' : 'bg-canvas border-border text-subtle hover:text-star'"
                                 >
@@ -299,7 +138,7 @@
                                     type="button"
                                     @click="rating = {{ $star }}"
                                     :aria-pressed="(rating >= {{ $star }}).toString()"
-                                    aria-label="{{ trans_choice('customer.review.star_label', $star, ['count' => $star]) }}"
+                                    aria-label="{{ __('customer.review.star_label', ['count' => $star]) }}"
                                     class="size-11 border flex items-center justify-center transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                                     :class="rating >= {{ $star }} ? 'bg-star/10 border-star text-star' : 'bg-canvas border-border text-subtle hover:text-star'"
                                 >
