@@ -182,11 +182,6 @@
                         <x-icons.chevron-down class="w-3.5 h-3.5" />
                     </span>
                 </div>
-
-                {{-- <x-ui.button type="submit" class="w-full sm:col-span-2 lg:col-span-1 lg:w-auto">
-                    <span>{{ __('customer.home.find_cta') }}</span>
-                    <x-icons.arrow-right class="w-3.5 h-3.5" />
-                </x-ui.button> --}}
             </form>
 
             {{-- Venues List --}}

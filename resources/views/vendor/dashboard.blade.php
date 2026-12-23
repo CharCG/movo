@@ -169,7 +169,7 @@
                     </x-ui.text-link>
                 </div>
 
-                <x-vendor.bookings-table
+                <x-bookings.table
                     :bookings="$todayBookings"
                     :empty-title="__('vendor.dashboard.today_empty_title')"
                     :empty-body="__('vendor.dashboard.today_empty_body')"

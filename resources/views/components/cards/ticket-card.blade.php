@@ -7,6 +7,7 @@
     use App\Enums\BookingStatus;
 
     $isVendor = $variant === 'vendor';
+    $isManagement = in_array($variant, ['vendor', 'admin'], true);
     $court = $booking->court;
     $venue = $court?->venue;
     $sportName = $venue?->sportCategory?->name;
@@ -92,8 +93,8 @@
             </div>
         </div>
 
-        {{-- Customer (Vendor Variant) --}}
-        @if ($isVendor)
+        {{-- Customer (Management Variants: Vendor & Admin) --}}
+        @if ($isManagement)
             <div class="px-6 sm:px-8 py-4 sm:py-5">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                     <x-icons.user class="w-3.5 h-3.5 shrink-0" />
@@ -167,8 +168,8 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 pt-1" data-no-capture="true">
-                @if ($isVendor)
-                    @if ($waUrl)
+                @if ($isManagement)
+                    @if ($isVendor && $waUrl)
                         <x-ui.button :href="$waUrl" target="_blank" rel="noopener noreferrer">
                             <x-icons.phone class="w-3.5 h-3.5" />
                             <span>{{ __('vendor.booking_detail.chat_customer') }}</span>

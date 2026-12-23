@@ -27,7 +27,13 @@ class CheckoutController extends Controller
         }
 
         if ($booking->status !== BookingStatus::Pending) {
-            return redirect()->route('customer.bookings.show', $booking);
+            return redirect()
+                ->route('customer.bookings.show', $booking)
+                ->with($booking->status === BookingStatus::Paid ? 'success' : 'warning', match ($booking->status) {
+                    BookingStatus::Paid => __('customer.detail.paid_title'),
+                    BookingStatus::Expired => __('customer.bookings.expired_notice'),
+                    default => __('customer.bookings.cancelled_success'),
+                });
         }
 
         $booking->load([
@@ -53,9 +59,19 @@ class CheckoutController extends Controller
 
         if ($booking->expireIfOverdue() || $booking->status !== BookingStatus::Pending) {
             $redirectUrl = route('customer.bookings.show', $booking);
+            $request->session()->flash($booking->status === BookingStatus::Paid ? 'success' : 'warning', match ($booking->status) {
+                BookingStatus::Paid => __('customer.detail.paid_title'),
+                BookingStatus::Expired => __('customer.bookings.expired_notice'),
+                default => __('customer.bookings.cancelled_success'),
+            });
+
             if ($request->expectsJson()) {
                 return response()->json([
-                    'message' => __('customer.bookings.expired_notice'),
+                    'message' => match ($booking->status) {
+                        BookingStatus::Paid => __('customer.detail.paid_title'),
+                        BookingStatus::Expired => __('customer.bookings.expired_notice'),
+                        default => __('customer.bookings.cancelled_success'),
+                    },
                     'redirect_url' => $redirectUrl,
                 ], 422);
             }
@@ -140,6 +156,14 @@ class CheckoutController extends Controller
         $booking->expireIfOverdue();
 
         $detailUrl = route('customer.bookings.show', $booking);
+
+        if ($booking->status !== BookingStatus::Pending) {
+            $request->session()->flash($booking->status === BookingStatus::Paid ? 'success' : 'warning', match ($booking->status) {
+                BookingStatus::Paid => __('customer.detail.paid_title'),
+                BookingStatus::Expired => __('customer.bookings.expired_notice'),
+                default => __('customer.bookings.cancelled_success'),
+            });
+        }
 
         if ($request->expectsJson()) {
             $message = match ($booking->status) {

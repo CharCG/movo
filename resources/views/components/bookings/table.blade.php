@@ -1,5 +1,6 @@
 @props([
     'bookings',
+    'showRoute' => 'vendor.bookings.show',
     'emptyTitle' => null,
     'emptyBody' => null,
 ])
@@ -34,7 +35,7 @@
             <tbody class="divide-y divide-border">
                 @foreach ($bookings as $booking)
                     @php
-                        $href = route('vendor.bookings.show', $booking);
+                        $href = route($showRoute, $booking);
                         $slotCount = max(1, $booking->slots->count());
                         $timeSummary = $booking->timeRangeLabel();
                         $dateFormatted = $booking->booking_date->copy()->locale(app()->getLocale())->isoFormat('ddd, D MMM YYYY');

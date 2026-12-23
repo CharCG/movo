@@ -8,15 +8,15 @@ return [
     'brand' => [
         'login_headline' => 'Your next game starts here.',
         'login_benefits' => [
-            'Check live court availability and open time slots instantly.',
-            'Book your slot and complete payment seamlessly in one flow.',
-            'Track all your upcoming games and booking history in one place',
+            'Check live court availability and open slots.',
+            'Book your slot and pay online in one flow.',
+            'Track upcoming bookings and history in one place.',
         ],
         'register_headline' => 'Find venues, book hassle-free.',
         'register_benefits' => [
-            'Compare sports venues, pricing, and locations near you with ease',
-            'Pick open dates and time slots directly with no back-and-forth chats',
-            'Get instant booking confirmation as soon as you check out',
+            'Compare nearby venues, prices, and facilities.',
+            'Pick open dates and slots without back-and-forth chats.',
+            'Get instant booking confirmation right after payment.',
         ],
     ],
     'login' => [
@@ -31,7 +31,7 @@ return [
         'forgot_password' => 'Forgot password?',
         'submit' => 'Log In',
         'no_account' => "Don't have an account?",
-        'signup_link' => 'Sign up',
+        'signup_link' => 'Sign Up',
     ],
     'register' => [
         'page_title' => 'Register — Movo',
@@ -67,7 +67,7 @@ return [
     'forgot' => [
         'page_title' => 'Forgot Password — Movo',
         'heading' => 'Forgot Your Password?',
-        'subtitle' => 'No problem. Enter your email for a password reset link.',
+        'subtitle' => 'No problem. Enter your email to receive a password reset link.',
         'submit' => 'Send',
         'back_to_login' => 'Back to Log In',
     ],
@@ -81,7 +81,7 @@ return [
         'page_title' => 'Verify Email — Movo',
         'heading' => 'Verify Your Email',
         'subtitle' => "Thanks for signing up! Click the verification link in your email to continue.",
-        'sent' => 'A new verification link was sent to your email.',
+        'sent' => 'A new verification link has been sent.',
         'resend' => 'Resend',
     ],
     'confirm' => [
