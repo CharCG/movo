@@ -6,7 +6,7 @@ return [
     'bookings' => 'Bookings',
     'dashboard' => 'Dashboard',
     'profile' => 'Profile',
-    'login' => 'Log in',
+    'login' => 'Log In',
     'register' => 'Register',
     'logout' => 'Log Out',
     'status' => [
@@ -25,14 +25,13 @@ return [
     'footer' => [
         'copyright' => '© :year Movo. All rights reserved.',
         'navigation' => 'Navigation',
-        'connect' => 'Connect',
+        'contact' => 'Contact',
         'tagline' => 'Built for players, by players.',
     ],
     'common' => [
         'back' => 'Back',
         'optional' => 'optional',
         'today' => 'Today',
-        'per_hour' => 'per hour',
         'per_hour_slash' => '/ hour',
         'from' => 'From',
         'new' => 'New',
@@ -52,7 +51,7 @@ return [
         'language_switcher' => 'Language switcher',
         'dismiss_alert' => 'Dismiss alert',
         'toggle_password' => 'Toggle password visibility',
-        'pagination' => 'Pagination Navigation',
+        'pagination' => 'Pagination navigation',
         'go_to_page' => 'Go to page :page',
         'stars_out_of_five' => ':rating out of 5 stars',
     ],

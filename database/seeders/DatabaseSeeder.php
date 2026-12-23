@@ -52,7 +52,6 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Basket', 'slug' => 'basket', 'icon' => 'basketball'],
             ['name' => 'Mini Soccer', 'slug' => 'mini-soccer', 'icon' => 'mini-soccer'],
             ['name' => 'Padel', 'slug' => 'padel', 'icon' => 'padel'],
-            ['name' => 'Baseball', 'slug' => 'baseball', 'icon' => 'baseball'],
             ['name' => 'Bowling', 'slug' => 'bowling', 'icon' => 'bowling'],
             ['name' => 'Volley', 'slug' => 'volley', 'icon' => 'volleyball'],
         ])->mapWithKeys(fn (array $data) => [

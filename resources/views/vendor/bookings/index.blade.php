@@ -101,7 +101,7 @@
                     @endif
                 </div>
 
-                <x-vendor.bookings-table :bookings="$bookings" />
+                <x-bookings.table :bookings="$bookings" />
 
                 <div class="flex justify-center pt-4">
                     <x-ui.pagination :paginator="$bookings" />

@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
-use App\Http\Controllers\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Admin\SportCategoryController as AdminSportCategoryController;
 use App\Http\Controllers\Admin\TransactionController as AdminTransactionController;
 use App\Http\Controllers\Admin\VenueController as AdminVenueController;
@@ -100,9 +99,6 @@ Route::prefix('admin')
 
         Route::get('/transactions', [AdminTransactionController::class, 'index'])->name('transactions.index');
         Route::get('/transactions/{booking:booking_code}', [AdminTransactionController::class, 'show'])->name('transactions.show');
-
-        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
-        Route::delete('/reviews/{review}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
     });
 
 require __DIR__.'/auth.php';

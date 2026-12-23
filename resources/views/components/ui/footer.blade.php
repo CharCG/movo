@@ -57,7 +57,7 @@
 
                 <div>
                     <p class="text-caption font-semibold uppercase tracking-[0.08em] text-ink mb-4">
-                        {{ __('nav.footer.connect') }}
+                        {{ __('nav.footer.contact') }}
                     </p>
                     <ul class="space-y-3 text-body-s">
                         <li>

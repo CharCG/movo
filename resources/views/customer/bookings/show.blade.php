@@ -84,14 +84,14 @@
 
                     <div class="space-y-2">
                         <label for="edit_review_comment" class="block text-label text-ink">
-                            {{ __('customer.review.comment_label') }}
+                            {{ __('customer.review.review_label') }}
                             <span class="font-normal text-muted">({{ __('nav.common.optional') }})</span>
                         </label>
                         <textarea
                             id="edit_review_comment"
                             name="comment"
                             rows="3"
-                            placeholder="{{ __('customer.review.comment_placeholder') }}"
+                            placeholder="{{ __('customer.review.review_placeholder') }}"
                             class="w-full border border-border-strong bg-canvas px-4 py-3 text-body-m text-ink placeholder:text-subtle hover:border-ink focus:border-accent focus:outline focus:outline-1 focus:outline-accent focus:ring-0 transition-colors duration-150"
                         >{{ old('comment', $booking->review->comment) }}</textarea>
                         @error('comment')
@@ -150,14 +150,14 @@
 
                     <div class="space-y-2">
                         <label for="review_comment" class="block text-label text-ink">
-                            {{ __('customer.review.comment_label') }}
+                            {{ __('customer.review.review_label') }}
                             <span class="font-normal text-muted">({{ __('nav.common.optional') }})</span>
                         </label>
                         <textarea
                             id="review_comment"
                             name="comment"
                             rows="3"
-                            placeholder="{{ __('customer.review.comment_placeholder') }}"
+                            placeholder="{{ __('customer.review.review_placeholder') }}"
                             class="w-full border border-border-strong bg-canvas px-4 py-3 text-body-m text-ink placeholder:text-subtle hover:border-ink focus:border-accent focus:outline focus:outline-1 focus:outline-accent focus:ring-0 transition-colors duration-150"
                         >{{ old('comment') }}</textarea>
                     </div>

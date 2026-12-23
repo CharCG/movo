@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Booking;
 use App\Models\BookingSlot;
 use App\Models\Court;
+use App\Services\MidtransService;
 use App\Services\SlotAvailabilityService;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -134,9 +135,38 @@ class BookingController extends Controller
         return redirect()->route('customer.checkout.show', $booking);
     }
 
-    public function show(Request $request, Booking $booking): View
+    public function show(Request $request, Booking $booking, MidtransService $midtrans): View|RedirectResponse
     {
         abort_unless($booking->user_id === $request->user()->id, 403);
+
+        if ($request->has('transaction_status')) {
+            $booking->loadMissing('latestPayment');
+            $payment = $booking->latestPayment;
+
+            if ($booking->status === BookingStatus::Pending && $payment?->gateway_reference && $midtrans->isConfigured()) {
+                $statusPayload = $midtrans->fetchTransactionStatus($payment->gateway_reference);
+                if ($statusPayload) {
+                    $midtrans->applyNotification($statusPayload);
+                    $booking->refresh();
+                }
+            }
+
+            $booking->expireIfOverdue();
+
+            if ($booking->status === BookingStatus::Paid) {
+                return redirect()
+                    ->route('customer.bookings.show', $booking)
+                    ->with('success', __('customer.detail.paid_title'));
+            }
+
+            if ($booking->status === BookingStatus::Expired) {
+                return redirect()
+                    ->route('customer.bookings.show', $booking)
+                    ->with('warning', __('customer.bookings.expired_notice'));
+            }
+
+            return redirect()->route('customer.bookings.show', $booking);
+        }
 
         $booking->expireIfOverdue();
 
