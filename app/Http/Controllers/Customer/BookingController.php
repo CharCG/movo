@@ -206,7 +206,7 @@ class BookingController extends Controller
     private function generateUniqueCode(): string
     {
         do {
-            $code = 'MV-'.strtoupper(Str::random(6));
+            $code = 'MOVO-'.strtoupper(Str::random(6));
         } while (Booking::query()->where('booking_code', $code)->exists());
 
         return $code;
