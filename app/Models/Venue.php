@@ -81,8 +81,14 @@ class Venue extends Model
             return null;
         }
 
-        return str_starts_with($this->cover_image, 'http')
-            ? $this->cover_image
-            : Storage::disk(config('filesystems.media_disk', 'public'))->url($this->cover_image);
+        if (str_starts_with($this->cover_image, 'http')) {
+            return $this->cover_image;
+        }
+
+        if (str_starts_with($this->cover_image, 'images/')) {
+            return asset($this->cover_image);
+        }
+
+        return Storage::disk(config('filesystems.media_disk', 'public'))->url($this->cover_image);
     }
 }

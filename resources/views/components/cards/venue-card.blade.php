@@ -30,10 +30,13 @@
     $resolvedRating = $rating ?? $venue?->reviews_avg_rating;
     $resolvedReviewCount = (int) ($reviewCount ?? $venue?->reviews_count ?? 0);
 
-    $rawCover = $coverImage ?? $venue?->cover_image;
-    $resolvedCoverUrl = $rawCover
-        ? (str_starts_with($rawCover, 'http') ? $rawCover : Storage::disk(config('filesystems.media_disk', 'public'))->url($rawCover))
-        : null;
+    $resolvedCoverUrl = $coverImage !== null
+        ? (str_starts_with($coverImage, 'http')
+            ? $coverImage
+            : (str_starts_with($coverImage, 'images/')
+                ? asset($coverImage)
+                : Storage::disk(config('filesystems.media_disk', 'public'))->url($coverImage)))
+        : $venue?->coverUrl();
 @endphp
 
 <a

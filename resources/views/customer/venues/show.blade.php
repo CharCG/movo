@@ -1,11 +1,5 @@
 @php
-    use Illuminate\Support\Facades\Storage;
-
-    $coverUrl = $venue->cover_image
-        ? (str_starts_with($venue->cover_image, 'http')
-            ? $venue->cover_image
-            : Storage::disk(config('filesystems.media_disk', 'public'))->url($venue->cover_image))
-        : null;
+    $coverUrl = $venue->coverUrl();
 
     $openLabel = substr($venue->open_time, 0, 5);
     $closeLabel = substr($venue->close_time, 0, 5);

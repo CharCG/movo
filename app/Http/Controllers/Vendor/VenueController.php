@@ -181,7 +181,7 @@ class VenueController extends Controller
 
     private function deleteLocalMedia(?string $path): void
     {
-        if (! $path || str_starts_with($path, 'http')) {
+        if (! $path || str_starts_with($path, 'http') || str_starts_with($path, 'images/')) {
             return;
         }
 
