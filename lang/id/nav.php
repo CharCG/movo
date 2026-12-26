@@ -26,7 +26,7 @@ return [
         'copyright' => '© :year Movo. Hak cipta dilindungi.',
         'navigation' => 'Navigasi',
         'contact' => 'Kontak',
-        'tagline' => 'Cek slot real-time, bayar online, konfirmasi instan.',
+        'tagline' => 'Dibuat untuk pemain, oleh pemain.',
     ],
     'common' => [
         'back' => 'Kembali',
