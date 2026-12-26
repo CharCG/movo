@@ -25,10 +25,10 @@ class DatabaseSeeder extends Seeder
         $password = Hash::make('password');
 
         User::query()->firstOrCreate(
-            ['email' => 'admin@movo.com'],
+            ['email' => 'admin@movo.my.id'],
             [
                 'name' => 'Super Admin',
-                'phone' => '081100000001',
+                'phone' => '080000000001',
                 'password' => $password,
                 'role' => UserRole::Admin,
                 'email_verified_at' => now(),
@@ -36,10 +36,10 @@ class DatabaseSeeder extends Seeder
         );
 
         $customer = User::query()->firstOrCreate(
-            ['email' => 'customer@movo.com'],
+            ['email' => 'customer@movo.my.id'],
             [
                 'name' => 'Lucky Andreas',
-                'phone' => '081200000002',
+                'phone' => '080000000002',
                 'password' => $password,
                 'role' => UserRole::Customer,
                 'email_verified_at' => now(),
@@ -48,129 +48,128 @@ class DatabaseSeeder extends Seeder
 
         $categories = collect([
             ['name' => 'Futsal', 'slug' => 'futsal', 'icon' => 'futsal'],
-            ['name' => 'Badminton', 'slug' => 'badminton', 'icon' => 'badminton'],
+            ['name' => 'Bulu Tangkis', 'slug' => 'badminton', 'icon' => 'badminton'],
             ['name' => 'Basket', 'slug' => 'basket', 'icon' => 'basketball'],
-            ['name' => 'Mini Soccer', 'slug' => 'mini-soccer', 'icon' => 'mini-soccer'],
+            ['name' => 'Sepak Bola Mini', 'slug' => 'mini-soccer', 'icon' => 'mini-soccer'],
             ['name' => 'Padel', 'slug' => 'padel', 'icon' => 'padel'],
-            ['name' => 'Bowling', 'slug' => 'bowling', 'icon' => 'bowling'],
-            ['name' => 'Volley', 'slug' => 'volley', 'icon' => 'volleyball'],
+            ['name' => 'Voli', 'slug' => 'volley', 'icon' => 'volleyball'],
         ])->mapWithKeys(fn (array $data) => [
             $data['slug'] => SportCategory::query()->firstOrCreate(['slug' => $data['slug']], $data),
         ]);
 
         $vendors = [
             [
-                'email' => 'vendor1@movo.com ',
-                'name' => 'Central Sport Management',
-                'phone' => '081300000014',
+                'email' => 'vendor1@movo.my.id',
+                'name' => 'Nusantara Sport Management',
+                'phone' => '080000000003',
                 'bank_name' => 'BCA',
-                'bank_account_number' => '1122334455',
-                'bank_account_holder' => 'PT Central Sport Management',
+                'bank_account_number' => '1020304050',
+                'bank_account_holder' => 'PT Nusantara Sport Management',
                 'venue' => [
-                    'name' => 'Central Badminton',
-                    'slug' => 'central-badminton',
+                    'name' => 'Nusantara Badminton Hall',
+                    'slug' => 'nusantara-badminton-hall',
                     'category' => 'badminton',
                     'city' => 'Jakarta Utara',
-                    'address' => 'Jl. Kapuk Kencana No.2D, RT.2/RW.3, Kapuk Muara, Kecamatan Penjaringan',
-                    'description' => "Fasilitas: Parkir kendaraan, ruang tunggu, toilet, dan area istirahat.\n\nPeraturan: Wajib memakai sepatu olahraga khusus lapangan. Dilarang merokok di area court.",
+                    'address' => 'Jl. Pantai Indah Timur No. 18, Kel. Kapuk Muara, Kec. Penjaringan',
+                    'description' => "Fasilitas: Parkir kendaraan, ruang tunggu, toilet bersih, dan area istirahat.\n\nPeraturan: Wajib memakai sepatu olahraga non-marking. Dilarang merokok di area lapangan.",
                     'open_time' => '08:00:00',
                     'close_time' => '23:00:00',
-                    'cover_image' => 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb7aKqm6VNd-WDrH0XxrLb21l_Rou-ogGDG6lOxwDVtFfhoclx1FQJx62gseUXy1pS8Ls7LRX4gqqlIEzjyFfWW8W-C5VbSFC4TM8Q_aNvG7BpCgHN8TljuP2dJAukIzyxzRG1WN=s680-w680-h510-rw',
+                    'cover_image' => 'images/venues/vendor1.png',
                     'courts' => [
-                        ['name' => 'Court Badminton 1', 'surface_type' => 'Vinyl Mat', 'price_per_hour' => 80000],
-                        ['name' => 'Court Badminton 2', 'surface_type' => 'Vinyl Mat', 'price_per_hour' => 80000],
+                        ['name' => 'Lapangan Bulu Tangkis 1', 'surface_type' => 'Karpet Vinyl', 'price_per_hour' => 80000],
+                        ['name' => 'Lapangan Bulu Tangkis 2', 'surface_type' => 'Karpet Vinyl', 'price_per_hour' => 80000],
                     ],
                 ],
             ],
             [
-                'email' => 'vendor2@movo.com',
-                'name' => 'Lindung Arena Sport',
-                'phone' => '081300000015',
+                'email' => 'vendor2@movo.my.id',
+                'name' => 'Cakrawala Basket Hub',
+                'phone' => '080000000004',
                 'bank_name' => 'Mandiri',
-                'bank_account_number' => '2233445566',
-                'bank_account_holder' => 'CV Lindung Arena Sport',
+                'bank_account_number' => '2030405060',
+                'bank_account_holder' => 'PT Cakrawala Basket Hub',
                 'venue' => [
-                    'name' => 'Lindung Badminton Arena',
-                    'slug' => 'lindung-badminton-arena',
-                    'category' => 'badminton',
-                    'city' => 'Jakarta Utara',
-                    'address' => 'Jalan Lindung 40a - 45, Jl. Teluk Gong Raya No.012 Rt01, RT.1/RW.8, Pejagalan, Kecamatan Penjaringan',
-                    'description' => "Fasilitas: Area parkir, mushola, toilet bersih, dan jual shuttlecock.\n\nPeraturan: Gunakan sepatu non-marking. Harap datang tepat waktu sesuai jadwal booking.",
-                    'open_time' => '06:00:00',
-                    'close_time' => '23:00:00',
-                    'cover_image' => 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4L5Tw8Zj9CBDorh2uRoWHP8E2rvhY9dbS7E3XmpsL2RKfxihvXgJFhJdL2B0AFEHKrhtElYeqYinYX9vhLpfS7Ff9jVllo1NswfKGfeRo0hUFtRs5gKOwAfCiodBwkCHps3eyB_Q=s680-w680-h510-rw',
-                    'courts' => [
-                        ['name' => 'Lapangan Lindung A', 'surface_type' => 'Karpet Vinyl', 'price_per_hour' => 75000],
-                        ['name' => 'Lapangan Lindung B', 'surface_type' => 'Karpet Vinyl', 'price_per_hour' => 75000],
-                    ],
-                ],
-            ],
-            [
-                'email' => 'vendor3@movo.com',
-                'name' => 'Pluit Mas Sport Hub',
-                'phone' => '081300000016',
-                'bank_name' => 'BCA',
-                'bank_account_number' => '3344556677',
-                'bank_account_holder' => 'PT Pluit Mas Sport Hub',
-                'venue' => [
-                    'name' => 'GOR Badminton Pluit Mas',
-                    'slug' => 'gor-badminton-pluit-mas',
-                    'category' => 'badminton',
-                    'city' => 'Jakarta Utara',
-                    'address' => 'Jl. Pluit Mas Selatan VI No.8 - 11 Blk L, RT.4/RW.18, Pejagalan, Kecamatan Penjaringan',
-                    'description' => "Fasilitas: Parkir luas, ruang ganti, kursi pemain, dan pencahayaan terang.\n\nPeraturan: Wajib memakai sepatu olahraga yang sesuai. Jaga kebersihan area GOR.",
-                    'open_time' => '08:00:00',
-                    'close_time' => '23:00:00',
-                    'cover_image' => 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb4QY5vv_pf_M774oSs1bSVnNJ5kSFS-60zj47v4YFwOifdudKfhK4PCXTVkaoqvv_u5ZxbTh2IyOps_5Z9Yltavs-g3Dkkug9y7KkHvLHLbbDJ8tOpgi862pGVqiVM60TSqsvp9=s680-w680-h510-rw',
-                    'courts' => [
-                        ['name' => 'Court Pluit Mas 1', 'surface_type' => 'Vinyl Indoor', 'price_per_hour' => 85000],
-                        ['name' => 'Court Pluit Mas 2', 'surface_type' => 'Vinyl Indoor', 'price_per_hour' => 85000],
-                    ],
-                ],
-            ],
-            [
-                'email' => 'vendor4@movo.com',
-                'name' => 'Playfield Sport Jakarta',
-                'phone' => '081300000017',
-                'bank_name' => 'BNI',
-                'bank_account_number' => '4455667788',
-                'bank_account_holder' => 'PT Playfield Sport Jakarta',
-                'venue' => [
-                    'name' => 'Playfield Court Signature',
-                    'slug' => 'playfield-court-signature',
-                    'category' => 'padel',
-                    'city' => 'Jakarta Selatan',
-                    'address' => 'Jl. Bang Pitung No.121, RT.9/RW.11, Grogol Utara, Kec. Kebayoran Lama',
-                    'description' => "Fasilitas: Lounge, ruang ganti, loker, dan area parkir.\n\nPeraturan: Wajib memakai alas kaki olahraga yang layak. Ikuti aturan keamanan lapangan.",
-                    'open_time' => '06:00:00',
-                    'close_time' => '23:00:00',
-                    'cover_image' => 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb5mfozwFqB85w-Nvr036Y2WaSSO8RNwlxWXnek5LDzuR0a0hd471unbSIHGvFbBAXRgsQmRQ-_cuEaA6OCH7w47zkJxem-ejgieaBXv4viHfQeuQ2CPFP0HFbV9G76Q_8ctkaKPWg=s680-w680-h510-rw',
-                    'courts' => [
-                        ['name' => 'Signature Court 1', 'surface_type' => 'Artificial Turf', 'price_per_hour' => 350000],
-                        ['name' => 'Signature Court 2', 'surface_type' => 'Artificial Turf', 'price_per_hour' => 350000],
-                    ],
-                ],
-            ],
-            [
-                'email' => 'vendor5@movo.com',
-                'name' => 'Samrucci Sport Venue',
-                'phone' => '081300000018',
-                'bank_name' => 'BCA',
-                'bank_account_number' => '6677889900',
-                'bank_account_holder' => 'CV Samrucci Sport Venue',
-                'venue' => [
-                    'name' => 'Hall Badminton Samrucci',
-                    'slug' => 'hall-badminton-samrucci',
-                    'category' => 'badminton',
-                    'city' => 'Jakarta Selatan',
-                    'address' => 'Jl. Kemandoran VIII No.6 4, RT.4/RW.11, Grogol Utara, Kec. Kebayoran Lama',
-                    'description' => "Fasilitas: Parkir, toilet, area duduk pemain, dan pencahayaan indoor.\n\nPeraturan: Wajib memakai sepatu badminton. Dilarang membawa makanan berminyak ke lapangan.",
+                    'name' => 'GOR Cakrawala Basket',
+                    'slug' => 'gor-cakrawala-basket',
+                    'category' => 'basket',
+                    'city' => 'Jakarta Pusat',
+                    'address' => 'Jl. Cempaka Putih Tengah No. 25, Kel. Cempaka Putih Timur, Kec. Cempaka Putih',
+                    'description' => "Fasilitas: Parkir luas, ruang ganti, papan skor digital, dan tribun penonton.\n\nPeraturan: Wajib memakai sepatu basket indoor. Harap hadir 10 menit sebelum jadwal main.",
                     'open_time' => '07:00:00',
                     'close_time' => '23:00:00',
-                    'cover_image' => 'https://lh3.googleusercontent.com/gps-cs-s/ALf8eb6rihiPsYHsXdVONNJkPtsou1g0hIfnAkEVrhDsL10P-Kchcshz5iidUNe17YVHKTU4oNjVglmBin0tc7zfwH9WVutD5LQBEIO5fPMmt72S0H1BXwPmxoXbVqefdNW8DLjoVSXjJFL7nLYY=s680-w680-h510-rw',
+                    'cover_image' => 'images/venues/vendor2.png',
                     'courts' => [
-                        ['name' => 'Court Samrucci 1', 'surface_type' => 'Vinyl Mat', 'price_per_hour' => 90000],
-                        ['name' => 'Court Samrucci 2', 'surface_type' => 'Vinyl Mat', 'price_per_hour' => 90000],
+                        ['name' => 'Lapangan Basket A', 'surface_type' => 'Parket Kayu', 'price_per_hour' => 150000],
+                        ['name' => 'Lapangan Basket B', 'surface_type' => 'Parket Kayu', 'price_per_hour' => 150000],
+                    ],
+                ],
+            ],
+            [
+                'email' => 'vendor3@movo.my.id',
+                'name' => 'Surya Padel Club',
+                'phone' => '080000000005',
+                'bank_name' => 'BNI',
+                'bank_account_number' => '3040506070',
+                'bank_account_holder' => 'PT Surya Padel Club',
+                'venue' => [
+                    'name' => 'Surya Padel Court',
+                    'slug' => 'surya-padel-court',
+                    'category' => 'padel',
+                    'city' => 'Jakarta Selatan',
+                    'address' => 'Jl. Kemang Utara IX No. 7, Kel. Bangka, Kec. Mampang Prapatan',
+                    'description' => "Fasilitas: Lounge, ruang ganti, loker, sewa raket, dan area parkir.\n\nPeraturan: Wajib memakai sepatu olahraga khusus padel. Ikuti tata tertib keamanan lapangan.",
+                    'open_time' => '06:00:00',
+                    'close_time' => '23:00:00',
+                    'cover_image' => 'images/venues/vendor3.png',
+                    'courts' => [
+                        ['name' => 'Lapangan Padel 1', 'surface_type' => 'Rumput Sintetis', 'price_per_hour' => 350000],
+                        ['name' => 'Lapangan Padel 2', 'surface_type' => 'Rumput Sintetis', 'price_per_hour' => 350000],
+                    ],
+                ],
+            ],
+            [
+                'email' => 'vendor4@movo.my.id',
+                'name' => 'Garuda Voli Arena',
+                'phone' => '080000000006',
+                'bank_name' => 'BCA',
+                'bank_account_number' => '4050607080',
+                'bank_account_holder' => 'CV Garuda Voli Arena',
+                'venue' => [
+                    'name' => 'Garuda Voli Indoor',
+                    'slug' => 'garuda-voli-indoor',
+                    'category' => 'volley',
+                    'city' => 'Jakarta Barat',
+                    'address' => 'Jl. Tanjung Duren Raya No. 42, Kel. Tanjung Duren Selatan, Kec. Grogol Petamburan',
+                    'description' => "Fasilitas: Parkir kendaraan, ruang ganti, toilet, dan pencahayaan indoor terang.\n\nPeraturan: Wajib memakai sepatu voli/olahraga. Dilarang membawa makanan berminyak ke area lapangan.",
+                    'open_time' => '08:00:00',
+                    'close_time' => '22:00:00',
+                    'cover_image' => 'images/venues/vendor4.png',
+                    'courts' => [
+                        ['name' => 'Lapangan Voli 1', 'surface_type' => 'Karpet Vinyl Indoor', 'price_per_hour' => 120000],
+                        ['name' => 'Lapangan Voli 2', 'surface_type' => 'Karpet Vinyl Indoor', 'price_per_hour' => 120000],
+                    ],
+                ],
+            ],
+            [
+                'email' => 'vendor5@movo.my.id',
+                'name' => 'Bintang Mini Soccer',
+                'phone' => '080000000007',
+                'bank_name' => 'BRI',
+                'bank_account_number' => '5060708090',
+                'bank_account_holder' => 'CV Bintang Mini Soccer',
+                'venue' => [
+                    'name' => 'Bintang Field Mini Soccer',
+                    'slug' => 'bintang-field-mini-soccer',
+                    'category' => 'mini-soccer',
+                    'city' => 'Tangerang',
+                    'address' => 'Jl. Boulevard Gading Timur No. 12, Kel. Kelapa Dua, Kec. Kelapa Dua',
+                    'description' => "Fasilitas: Parkir luas, mushola, ruang ganti, bench pemain, dan lampu sorot malam.\n\nPeraturan: Gunakan sepatu bola pull karet/turf (dilarang pul besi). Harap jaga kebersihan lapangan.",
+                    'open_time' => '06:00:00',
+                    'close_time' => '23:00:00',
+                    'cover_image' => 'images/venues/vendor5.png',
+                    'courts' => [
+                        ['name' => 'Lapangan Mini Soccer A', 'surface_type' => 'Rumput Sintetis', 'price_per_hour' => 450000],
+                        ['name' => 'Lapangan Mini Soccer B', 'surface_type' => 'Rumput Sintetis', 'price_per_hour' => 450000],
                     ],
                 ],
             ],
@@ -215,24 +214,24 @@ class DatabaseSeeder extends Seeder
             );
 
             foreach ($courts as $courtData) {
-    $court = Court::query()->firstOrCreate(
-        ['venue_id' => $venue->id, 'name' => $courtData['name']],
-        [
-            'surface_type' => $courtData['surface_type'],
-            'price_per_hour' => $courtData['price_per_hour'],
-            'is_active' => true,
-        ]
-    );
+                $court = Court::query()->firstOrCreate(
+                    ['venue_id' => $venue->id, 'name' => $courtData['name']],
+                    [
+                        'surface_type' => $courtData['surface_type'],
+                        'price_per_hour' => $courtData['price_per_hour'],
+                        'is_active' => true,
+                    ]
+                );
 
-    $firstCourt ??= $court;
-}
+                $firstCourt ??= $court;
+            }
         }
 
         if ($firstCourt) {
             $bookingDate = now()->subDay()->toDateString();
 
             $booking = Booking::query()->firstOrCreate(
-                ['booking_code' => 'MOVO-SEED-001'],
+                ['booking_code' => 'MOVO-A8CD3F'],
                 [
                     'user_id' => $customer->id,
                     'court_id' => $firstCourt->id,
@@ -258,7 +257,7 @@ class DatabaseSeeder extends Seeder
             Payment::query()->firstOrCreate(
                 ['booking_id' => $booking->id],
                 [
-                    'gateway_reference' => 'MID-SEED-001',
+                    'gateway_reference' => 'MOVO-A8CD3F',
                     'payment_type' => 'qris',
                     'amount' => $firstCourt->price_per_hour,
                     'payment_status' => 'settlement',

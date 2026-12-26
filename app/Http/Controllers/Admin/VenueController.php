@@ -98,7 +98,7 @@ class VenueController extends Controller
             return back()->with('error', __('admin.venues.delete_blocked'));
         }
 
-        if ($venue->cover_image && ! str_starts_with($venue->cover_image, 'http')) {
+        if ($venue->cover_image && ! str_starts_with($venue->cover_image, 'http') && ! str_starts_with($venue->cover_image, 'images/')) {
             Storage::disk((string) config('filesystems.media_disk', 'public'))->delete($venue->cover_image);
         }
 
