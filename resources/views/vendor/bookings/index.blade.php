@@ -16,7 +16,6 @@
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <x-vendor.tabs />
 
         @if (! $activeVenue)
@@ -35,7 +34,6 @@
                 </x-ui.empty-state>
             </div>
         @else
-            {{-- Filter Bar --}}
             <form method="GET" action="{{ route('vendor.bookings.index') }}" class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
                 <div class="relative flex-1 flex items-center min-w-0">
                     <span class="pointer-events-none absolute left-4 text-muted flex items-center">

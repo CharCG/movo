@@ -163,7 +163,6 @@
                 </h1>
             </div>
 
-            {{-- Hold Banner --}}
             @if ($booking->expires_at)
                 <div class="border border-warning/30 border-l-2 border-l-warning bg-warning-surface text-warning px-4 py-3 flex items-center gap-3 text-body-s font-medium tabular-nums">
                     <x-icons.hourglass-half class="w-4 h-4 shrink-0" />
@@ -179,9 +178,7 @@
                 <x-ui.alert tone="warning" dismissible>{{ session('warning') }}</x-ui.alert>
             @endif
 
-            {{-- Booking Summary & Payment Card --}}
             <div class="border border-border bg-canvas flex flex-col divide-y divide-border">
-                {{-- Header --}}
                 <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
                     <div class="relative w-full sm:w-44 h-44 sm:h-28 border border-border bg-surface overflow-hidden shrink-0">
                         @if ($coverUrl)
@@ -211,7 +208,6 @@
                     </div>
                 </div>
 
-                {{-- Location --}}
                 @if ($addressDisplay)
                     <div class="px-6 sm:px-8 py-4 sm:py-5">
                         <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
@@ -222,7 +218,6 @@
                     </div>
                 @endif
 
-                {{-- Date & Time --}}
                 <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border">
                     <div class="px-6 sm:px-8 py-4 sm:py-5">
                         <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
@@ -246,8 +241,7 @@
                         </p>
                     </div>
                 </div>
-
-                {{-- Price & Payment Actions --}}
+                
                 <div class="px-6 sm:px-8 py-5 sm:py-6 flex flex-col gap-5">
                     <div class="space-y-3">
                         <x-ui.summary-row :label="__('customer.checkout.booking_code')" :value="$booking->booking_code" />

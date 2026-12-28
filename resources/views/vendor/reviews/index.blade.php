@@ -12,7 +12,6 @@
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <x-vendor.tabs />
 
         @if (! $activeVenue)
@@ -31,7 +30,6 @@
                 </x-ui.empty-state>
             </div>
         @else
-            {{-- 3-Column KPI Grid --}}
             <section class="border border-border bg-canvas grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border tabular-nums">
                 <div class="p-6 min-w-0">
                     <p class="text-caption uppercase tracking-[0.06em] text-muted">
@@ -65,8 +63,7 @@
                     </p>
                 </div>
             </section>
-
-            {{-- Reviews List --}}
+            
             @if ($reviews->isEmpty())
                 <div class="border border-border bg-canvas py-12">
                     <x-ui.empty-state

@@ -16,7 +16,6 @@
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <x-vendor.tabs />
 
         @if (! $activeVenue)
@@ -35,7 +34,6 @@
                 </x-ui.empty-state>
             </div>
         @else
-            {{-- Controls: Legend & 7-Day Selector --}}
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
                 <div class="flex flex-wrap items-center gap-5 text-caption text-muted">
                     <span class="inline-flex items-center gap-2">
@@ -68,8 +66,7 @@
                     @endforeach
                 </div>
             </div>
-
-            {{-- Hourly Schedule Matrix --}}
+            
             @if ($courts->isEmpty())
                 <div class="border border-border bg-canvas py-12">
                     <x-ui.empty-state

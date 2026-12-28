@@ -16,10 +16,8 @@
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <x-admin.tabs />
-
-        {{-- Filter Bar --}}
+        
         <form method="GET" action="{{ route('admin.venues.index') }}" class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
             <div class="relative flex-1 flex items-center min-w-0">
                 <span class="pointer-events-none absolute left-4 text-muted flex items-center">

@@ -4,7 +4,6 @@
 @endphp
 
 <div class="space-y-6">
-    {{-- Results Meta Bar --}}
     <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-border">
         <p class="text-label text-muted tabular-nums">
             {{ __('customer.home.results_count', ['count' => $venues->total()]) }}
@@ -20,7 +19,6 @@
         @endif
     </div>
 
-    {{-- Venue Grid --}}
     @if ($venues->isEmpty())
         <div class="border border-border bg-canvas py-12">
             <x-ui.empty-state

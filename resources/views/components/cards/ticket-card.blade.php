@@ -57,9 +57,7 @@
         'class' => 'border border-border bg-canvas flex flex-col md:flex-row',
     ]) }}
 >
-    {{-- Main Left Stub --}}
     <div class="flex-1 flex flex-col min-w-0 divide-y divide-border">
-        {{-- Header --}}
         <div class="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
             <div class="relative w-full sm:w-44 h-44 sm:h-28 border border-border bg-surface overflow-hidden shrink-0">
                 @if ($coverUrl)
@@ -93,7 +91,6 @@
             </div>
         </div>
 
-        {{-- Customer (Management Variants: Vendor & Admin) --}}
         @if ($isManagement)
             <div class="px-6 sm:px-8 py-4 sm:py-5">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
@@ -109,7 +106,6 @@
             </div>
         @endif
 
-        {{-- Location --}}
         @if ($addressFull)
             <div class="px-6 sm:px-8 py-4 sm:py-5">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
@@ -120,7 +116,6 @@
             </div>
         @endif
 
-        {{-- Date & Time --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border">
             <div class="px-6 sm:px-8 py-4 sm:py-5">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
@@ -145,7 +140,6 @@
             </div>
         </div>
 
-        {{-- Price & Actions --}}
         <div class="px-6 sm:px-8 py-5 sm:py-6 space-y-5 mt-auto">
             <div class="space-y-3">
                 <x-ui.summary-row
@@ -232,8 +226,7 @@
             </div>
         </div>
     </div>
-
-    {{-- Right Ticket Code Stub --}}
+    
     <div class="md:w-72 lg:w-80 shrink-0 border-t md:border-t-0 md:border-l border-dashed border-border-strong bg-surface p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-3">
         <p class="text-caption uppercase tracking-[0.06em] text-muted">
             {{ __('customer.detail.booking_code') }}

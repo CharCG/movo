@@ -12,10 +12,8 @@
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <x-vendor.tabs />
 
-        {{-- 2-Column Summary Strip --}}
         <section class="border border-border bg-canvas grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border tabular-nums">
             <div class="p-6 min-w-0">
                 <p class="text-caption uppercase tracking-[0.06em] text-muted">
@@ -35,8 +33,7 @@
                 </p>
             </div>
         </section>
-
-        {{-- Bank Account Form --}}
+        
         <div class="max-w-2xl">
             <section class="border border-border bg-canvas p-6 sm:p-8 space-y-6">
                 <div>

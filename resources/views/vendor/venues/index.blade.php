@@ -16,8 +16,7 @@
         @if (session('error'))
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
-
-        {{-- Tabs --}}
+        
         <x-vendor.tabs />
 
         @if ($venues->isEmpty())

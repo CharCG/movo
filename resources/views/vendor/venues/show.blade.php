@@ -41,7 +41,6 @@
         @endif
 
         <section class="border border-border bg-canvas grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-            {{-- Col 1: Sport --}}
             <div class="px-5 py-4 min-w-0">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                     <x-icons.sport :icon="$venue->sportCategory?->icon" class="w-3.5 h-3.5 shrink-0" />
@@ -52,7 +51,6 @@
                 </p>
             </div>
 
-            {{-- Col 2: Location --}}
             <div class="px-5 py-4 min-w-0">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                     <x-icons.location-dot class="w-3.5 h-3.5 shrink-0" />
@@ -61,7 +59,6 @@
                 <p class="text-body-s font-medium text-ink mt-1">{{ $addressDisplay }}</p>
             </div>
 
-            {{-- Col 3: Operating Hours --}}
             <div class="px-5 py-4 min-w-0">
                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                     <x-icons.clock class="w-3.5 h-3.5 shrink-0" />
@@ -78,8 +75,7 @@
                 <p class="text-body-m text-muted leading-relaxed whitespace-pre-line">{{ $venue->description }}</p>
             </div>
         @endif
-
-        {{-- Courts Section --}}
+        
         <section class="space-y-4">
             <div class="flex items-baseline justify-between gap-4">
                 <h2 class="text-heading-2 text-ink">{{ __('vendor.venue_detail.courts_heading') }}</h2>

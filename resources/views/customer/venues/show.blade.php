@@ -121,7 +121,6 @@
             </h1>
 
             <div class="mt-5 border border-border bg-canvas grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
-                {{-- Col 1: Location --}}
                 <div class="px-5 py-4 min-w-0">
                     <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                         <x-icons.location-dot class="w-3.5 h-3.5 shrink-0" />
@@ -130,7 +129,6 @@
                     <p class="text-body-s font-medium text-ink mt-1">{{ $addressDisplay }}</p>
                 </div>
 
-                {{-- Col 2: Operating Hours --}}
                 <div class="px-5 py-4 min-w-0">
                     <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                         <x-icons.clock class="w-3.5 h-3.5 shrink-0" />
@@ -141,7 +139,6 @@
                     </p>
                 </div>
 
-                {{-- Col 3: Rating & Reviews --}}
                 <div class="px-5 py-4 min-w-0">
                     <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                         <x-icons.star class="w-3.5 h-3.5 text-current shrink-0" />
@@ -161,7 +158,6 @@
         </header>
 
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_420px] gap-8 lg:gap-10 items-start">
-            {{-- Left Column: Cover Image + Overview / Reviews Tabs --}}
             <div class="space-y-6 min-w-0">
                 <div class="relative aspect-[3/2] w-full bg-surface overflow-hidden border border-border">
                     @if ($coverUrl)
@@ -180,7 +176,6 @@
                     @endif
                 </div>
 
-                {{-- Tabs --}}
                 <div class="border-b border-border flex items-center gap-6">
                     <x-ui.tab
                         href="#overview"
@@ -201,7 +196,6 @@
                     </x-ui.tab>
                 </div>
 
-                {{-- Tab 1: Overview --}}
                 <div x-show="activeTab === 'overview'" class="max-w-2xl">
                     @if ($venue->description)
                         <p class="text-body-m text-muted leading-relaxed whitespace-pre-line">{{ $venue->description }}</p>
@@ -210,7 +204,6 @@
                     @endif
                 </div>
 
-                {{-- Tab 2: Reviews --}}
                 <div x-show="activeTab === 'reviews'" x-cloak class="space-y-4">
                     @if ($venue->reviews->isEmpty())
                         <div class="border border-border bg-canvas py-12">
@@ -228,10 +221,8 @@
                 </div>
             </div>
 
-            {{-- Right Column: Sticky Booking Panel --}}
             <aside class="lg:sticky lg:top-24 border border-border bg-canvas flex flex-col divide-y divide-border">
                 @if ($selectedCourt)
-                    {{-- Row 1: Active Court, Hourly Rate & Court Selector --}}
                     <div class="px-6 py-5 space-y-4">
                         <div class="flex items-baseline justify-between gap-3 tabular-nums">
                             <p class="text-heading-3 text-ink truncate" x-text="activeCourt?.name"></p>
@@ -245,7 +236,6 @@
                             <x-ui.alert tone="danger">{{ $errors->first() }}</x-ui.alert>
                         @endif
 
-                        {{-- 1. Court --}}
                         <div class="space-y-3">
                             <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                                 <x-icons.court-sport class="w-3.5 h-3.5 shrink-0" />
@@ -276,9 +266,7 @@
                         </div>
                     </div>
 
-                    {{-- Row 2: Date & Time Selectors --}}
                     <div class="px-6 py-5 space-y-5">
-                        {{-- 2. Date --}}
                         <div class="space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
@@ -318,7 +306,6 @@
                             </div>
                         </div>
 
-                        {{-- 3. Time --}}
                         <div class="space-y-3">
                             <p class="flex items-center gap-1.5 text-caption uppercase tracking-[0.06em] text-muted">
                                 <x-icons.clock class="w-3.5 h-3.5 shrink-0" />
@@ -376,7 +363,6 @@
                         </div>
                     </div>
 
-                    {{-- Row 3: Summary & Action CTA --}}
                     <div class="px-6 py-5 flex flex-col gap-5">
                         <div class="space-y-3 tabular-nums">
                             <div class="flex items-center justify-between gap-4 text-body-s">
@@ -441,8 +427,7 @@
                 @endif
             </aside>
         </div>
-
-        {{-- Mobile Sticky Book Bar --}}
+        
         @if ($selectedCourt)
             <div
                 x-show="selectedStarts.length > 0"

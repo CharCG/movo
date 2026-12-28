@@ -18,7 +18,6 @@
 <article {{ $attributes->merge([
     'class' => 'bg-canvas border border-border flex flex-col md:flex-row divide-y md:divide-y-0 md:divide-x divide-border',
 ]) }}>
-    {{-- Col 1: Profile, Time & Rating --}}
     <div class="md:w-64 lg:w-72 shrink-0 p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div class="flex items-center gap-3 min-w-0">
             <x-ui.avatar :name="$resolvedAuthor" size="sm" />
@@ -40,7 +39,6 @@
         </div>
     </div>
 
-    {{-- Col 2: Comment (+ Vendor Reply if any) --}}
     <div class="flex-1 min-w-0 p-5 sm:p-6 flex flex-col justify-center gap-4">
         @if ($resolvedComment)
             <p class="text-body-m text-ink leading-relaxed">{{ $resolvedComment }}</p>
@@ -55,8 +53,7 @@
             </div>
         @endif
     </div>
-
-    {{-- Col 3: Optional Actions --}}
+    
     @isset($actions)
         <div class="md:w-44 lg:w-48 shrink-0 p-5 sm:p-6 bg-surface flex md:flex-col items-center md:items-stretch justify-end md:justify-center gap-2">
             {{ $actions }}

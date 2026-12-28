@@ -39,7 +39,6 @@
     </div>
 
     <div class="flex-1 min-w-0 flex flex-col divide-y divide-border">
-        {{-- Row 1: Venue Name & Managing Badge --}}
         <div class="px-5 py-4 flex items-center gap-3 min-w-0">
             <p class="text-heading-3 text-ink truncate group-hover:text-accent transition-colors duration-150">
                 {{ $venue->name }}
@@ -48,8 +47,7 @@
                 <x-ui.badge tone="brand" class="shrink-0">{{ __('vendor.venues.managing') }}</x-ui.badge>
             @endif
         </div>
-
-        {{-- Row 2: Full Address & Operating Hours --}}
+        
         <div class="flex-1 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_auto] divide-y sm:divide-y-0 sm:divide-x divide-border text-body-s text-muted">
             <div class="px-5 py-3 flex items-center gap-1.5 min-w-0">
                 <x-icons.location-dot class="w-3.5 h-3.5 shrink-0" />

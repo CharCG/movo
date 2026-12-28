@@ -16,7 +16,6 @@
             <x-ui.alert tone="warning" dismissible>{{ session('warning') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <div class="border-b border-border flex items-center gap-6">
             <x-ui.tab
                 :href="route('customer.bookings.index', ['tab' => 'upcoming'])"
@@ -34,8 +33,7 @@
                 {{ __('customer.bookings.tab_past') }} ({{ $pastCount }})
             </x-ui.tab>
         </div>
-
-        {{-- Booking List --}}
+        
         @if ($bookings->isEmpty())
             <div class="border border-border bg-canvas py-12">
                 <x-ui.empty-state

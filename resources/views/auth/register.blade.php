@@ -24,7 +24,6 @@
         x-data="{ step: @js($initialStep), role: @js($initialRole), copy: @js($roleLabels) }"
         class="flex flex-col gap-6"
     >
-        {{-- Step 1: Role Picker --}}
         <div x-show="step === 'choose'" class="flex flex-col gap-6">
             <div>
                 <h1 class="text-heading-1 text-ink">{{ __('auth.register.choose_heading') }}</h1>
@@ -56,8 +55,7 @@
                 <x-ui.text-link :href="route('login')" class="ml-1">{{ __('auth.register.login_link') }}</x-ui.text-link>
             </p>
         </div>
-
-        {{-- Step 2: Account Details Form --}}
+        
         <div x-show="step === 'form'" x-cloak class="flex flex-col gap-6">
             <div>
                 <h1

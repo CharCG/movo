@@ -22,7 +22,6 @@
     ]) }}
 >
     <div class="max-w-[1440px] mx-auto h-16 md:h-20 px-4 sm:px-6 lg:px-10 flex md:grid md:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
-        {{-- Left: Wordmark --}}
         <div class="flex items-center justify-start min-w-0">
             <a
                 href="{{ route('home') }}"
@@ -41,7 +40,6 @@
             </a>
         </div>
 
-        {{-- Center: Primary Nav --}}
         <nav class="hidden md:flex items-center justify-center gap-8" aria-label="{{ __('nav.aria.primary_nav') }}">
             @php
                 $venuesActive = request()->routeIs('home') || request()->routeIs('venues.*');
@@ -117,7 +115,6 @@
             @endif
         </nav>
 
-        {{-- Right: Locale Switcher + Auth / Profile --}}
         <div class="hidden md:flex items-center justify-end gap-3 shrink-0">
             @if ($transparent)
                 <div x-show="!scrolled">
@@ -200,7 +197,6 @@
             @endauth
         </div>
 
-        {{-- Mobile Controls --}}
         <div class="flex md:hidden items-center gap-2">
             @if ($transparent)
                 <div x-show="!scrolled && !mobileOpen">
@@ -231,8 +227,7 @@
             @endif
         </div>
     </div>
-
-    {{-- Mobile Drawer --}}
+    
     <div
         x-show="mobileOpen"
         x-cloak

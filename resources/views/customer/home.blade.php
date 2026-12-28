@@ -39,7 +39,6 @@
             }
         }"
     >
-        {{-- Full-Bleed Dark-Tinted Hero --}}
         <section class="relative overflow-hidden bg-ink min-h-[480px] sm:min-h-[520px] lg:h-[60vh] lg:min-h-[520px] lg:max-h-[640px] flex items-end">
             <img
                 src="{{ asset('images/hero-court.jpg') }}"
@@ -78,7 +77,6 @@
             </div>
         </section>
 
-        {{-- Search, Filter & Catalog --}}
         <div id="discover-catalog" class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-10 sm:py-14 space-y-10">
             <form
                 method="GET"
@@ -86,7 +84,6 @@
                 @submit.prevent="applyFilters()"
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.6fr)_repeat(4,minmax(0,1fr))] gap-3 items-center"
             >
-                {{-- Search --}}
                 <div class="relative flex items-center sm:col-span-2 lg:col-span-1">
                     <span class="pointer-events-none absolute left-4 text-muted flex items-center">
                         <x-icons.magnifying-glass class="w-4 h-4" />
@@ -102,7 +99,6 @@
                     />
                 </div>
 
-                {{-- Sport --}}
                 <div class="relative flex items-center min-w-0">
                     <span class="pointer-events-none absolute left-4 text-muted flex items-center">
                         <x-icons.court-sport class="w-4 h-4" />
@@ -124,7 +120,6 @@
                     </span>
                 </div>
 
-                {{-- City --}}
                 <div class="relative flex items-center min-w-0">
                     <span class="pointer-events-none absolute left-4 text-muted flex items-center">
                         <x-icons.location-dot class="w-4 h-4" />
@@ -146,7 +141,6 @@
                     </span>
                 </div>
 
-                {{-- Date --}}
                 <div class="relative flex items-center min-w-0">
                     <span class="pointer-events-none absolute left-4 text-muted flex items-center">
                         <x-icons.calendar class="w-4 h-4" />
@@ -162,7 +156,6 @@
                     />
                 </div>
 
-                {{-- Sort --}}
                 <div class="relative flex items-center min-w-0">
                     <span class="pointer-events-none absolute left-4 text-muted flex items-center">
                         <x-icons.arrow-up-arrow-down class="w-4 h-4" />
@@ -184,7 +177,6 @@
                 </div>
             </form>
 
-            {{-- Venues List --}}
             <section
                 x-ref="results"
                 :class="{ 'opacity-60 pointer-events-none': loading }"
@@ -192,8 +184,7 @@
             >
                 @include('customer.partials.venue-results', ['venues' => $venues, 'filters' => $filters])
             </section>
-
-            {{-- Vendor Onboarding CTA (Guests Only) --}}
+            
             @guest
                 <section class="border border-border bg-surface p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div class="space-y-2 max-w-xl">

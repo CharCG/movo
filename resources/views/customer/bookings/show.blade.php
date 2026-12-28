@@ -20,10 +20,8 @@
 
         <x-bookings.progress :booking="$booking" />
 
-        {{-- E-Ticket Card --}}
         <x-cards.ticket-card :booking="$booking" />
-
-        {{-- Review Section --}}
+        
         @if ($booking->review)
             <section class="flex flex-col gap-4 pt-6 border-t border-border" x-data="{ editing: {{ $errors->has('rating') || $errors->has('comment') ? 'true' : 'false' }}, rating: {{ (int) old('rating', $booking->review->rating) }} }">
                 <h2 class="text-heading-3 text-ink">{{ __('customer.review.your_review') }}</h2>

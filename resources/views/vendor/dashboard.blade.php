@@ -12,7 +12,6 @@
 
 <x-app-layout :title="__('vendor.dashboard.page_title')">
     <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-12 space-y-8">
-        {{-- Header --}}
         <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="min-w-0">
                 <h1 class="text-heading-1 text-ink truncate">
@@ -93,7 +92,6 @@
             <x-ui.alert tone="danger" dismissible>{{ session('error') }}</x-ui.alert>
         @endif
 
-        {{-- Tabs --}}
         <x-vendor.tabs />
 
         @if (! $activeVenue)
@@ -112,7 +110,6 @@
                 </x-ui.empty-state>
             </div>
         @else
-            {{-- 3-Column KPI Grid --}}
             <section class="border border-border bg-canvas grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border tabular-nums">
                 <div class="p-6 min-w-0">
                     <p class="text-caption uppercase tracking-[0.06em] text-muted">
@@ -160,7 +157,6 @@
                 </div>
             </section>
 
-            {{-- Today Bookings --}}
             <section class="space-y-4">
                 <div class="flex items-center justify-between gap-4">
                     <h2 class="text-heading-2 text-ink">{{ __('vendor.dashboard.today_heading') }}</h2>
@@ -175,8 +171,7 @@
                     :empty-body="__('vendor.dashboard.today_empty_body')"
                 />
             </section>
-
-            {{-- Reviews --}}
+            
             <section class="space-y-4">
                 <div class="flex items-center justify-between gap-4">
                     <h2 class="text-heading-2 text-ink">{{ __('vendor.dashboard.reviews_heading') }}</h2>

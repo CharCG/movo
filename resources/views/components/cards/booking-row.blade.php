@@ -47,7 +47,6 @@
     </div>
 
     <div class="flex-1 min-w-0 flex flex-col divide-y divide-border">
-        {{-- Row 1: Booking Code, Court & Venue --}}
         <div class="px-5 py-4">
             <p class="text-caption text-muted font-mono tabular-nums">
                 {{ $booking->booking_code }}
@@ -60,15 +59,13 @@
             @endif
         </div>
 
-        {{-- Row 2: Location --}}
         @if ($venueAddress)
             <div class="px-5 py-3 flex items-center gap-1.5 text-body-s text-muted min-w-0">
                 <x-icons.location-dot class="w-3.5 h-3.5 shrink-0" />
                 <span class="truncate">{{ $venueAddress }}</span>
             </div>
         @endif
-
-        {{-- Row 3: Date & Time --}}
+        
         <div class="flex-1 grid {{ $timeSummary !== '' ? 'grid-cols-2 divide-x divide-border' : 'grid-cols-1' }} text-body-s text-muted tabular-nums">
             <div class="px-5 py-3 flex items-center gap-1.5 min-w-0">
                 <x-icons.calendar class="w-3.5 h-3.5 shrink-0" />
